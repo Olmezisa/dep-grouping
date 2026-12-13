@@ -1,0 +1,2 @@
+S1: every:30 semver
+robust: every:7 semver

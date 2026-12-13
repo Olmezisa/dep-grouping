@@ -1,0 +1,120 @@
+== data
+n_repos: 147
+n_repos_ci: 141
+n_obs_all: 17812
+n_obs_ci: 12640
+n_updates: 29169
+n_grouped_ci: 2200
+fail_rate_single: 0.24281609195402298
+fail_rate_grouped: 0.3568181818181818
+failed_but_merged: 1289
+human_commit_share: 0.08552215189873418
+group_size_median: 4.0
+sampled repos: 160 (>=20 Dependabot PRs ever at sampling); with PRs since 2025-01-01: 147; of these with <20 PRs in the window: 23 (min 1)
+failing PRs with CI: 3320; repos with CI: 141, with grouped PRs: 87, without: 54
+PRs failing on first commit: 3320; later passing with no human commit: 187 (5.6%), after a human commit: 376 (11.3%)
+single fail by kind: {'patch': {'n': 4380, 'fail': 0.18424657534246575}, 'minor': {'n': 3498, 'fail': 0.22641509433962265}, 'major': {'n': 2519, 'fail': 0.36681222707423583}}
+kinds: {'minor': 9507, 'patch': 13217, 'major': 6298, 'other': 147}
+ecosystems: {'npm_and_yarn': 8067, 'github_actions': 4580, 'go_modules': 2804, 'cargo': 2560, 'bundler': 2445, 'composer': 2023, 'maven': 1997, 'nuget': 1045, 'gradle': 772, 'uv': 681, 'pip': 680, 'bun': 433, 'other': 354, 'docker': 305, 'terraform': 170, 'submodules': 166, 'nix': 43, 'dotnet_sdk': 28, 'docker_compose': 13, 'devcontainers': 3}
+== estimation (held-out newest 30%)
+repo_rate    single   n=3056 logloss=0.510 brier=0.163 pred=0.236 obs=0.243
+repo_rate    grouped  n=738 logloss=0.834 brier=0.244 pred=0.569 obs=0.358
+independent  single   n=3056 logloss=0.510 brier=0.163 pred=0.212 obs=0.243
+independent  grouped  n=738 logloss=0.534 brier=0.168 pred=0.419 obs=0.358
+noisy_or     single   n=3056 logloss=0.489 brier=0.157 pred=0.241 obs=0.243
+noisy_or     grouped  n=738 logloss=0.492 brier=0.162 pred=0.322 obs=0.358
+b quantiles (10,25,50,75,90): [0.061, 0.087, 0.155, 0.306, 0.54]
+q npm patch/minor/major: [0.02, 0.053, 0.346]
+q actions patch/minor/major: [0.0, 0.0, 0.0]
+coefficients: {'intercept': -6.86, 'minor': 1.03, 'major': 3.27, 'other': -0.51, 'npm_and_yarn': 2.96, 'github_actions': -4.81, 'go_modules': 0.86, 'bundler': 1.45, 'nuget': 4.0, 'pip': 2.51, 'uv': 2.8, 'maven': 3.22, 'cargo': 2.63, 'bun': 2.12, 'docker': 2.0, 'terraform': -4.34, 'gradle': 4.19, 'composer': 2.77}
+== replay: cost relative to one PR per update at arrival (aggregate over repos)
+(replay keeps repositories with at least 5 held-out updates)
+repos replayed: 121, held-out updates: 7083
+rule         eco    opt  patch  semver  single   tool
+timing                                               
+breakeven  0.549  0.435  0.646   0.531   0.808    NaN
+every:1    0.536  0.481  0.736   0.567   0.949    NaN
+every:14   0.548  0.460  0.676   0.554   0.860    NaN
+every:30   0.566  0.471  0.652   0.557   0.806    NaN
+every:7    0.559  0.490  0.731   0.580   0.933    NaN
+immediate    NaN    NaN    NaN     NaN   1.000    NaN
+offline    0.374  0.324  0.492   0.380   0.643    NaN
+tool         NaN    NaN    NaN     NaN     NaN  0.467
+immediate: 1.0
+best_fixed_global: 0.536
+best_fixed_global_name: ('every:1', 'eco')
+dependabot_weekly_semver: 0.58
+best_fixed_hindsight_per_repo: 0.437
+tool: 0.467
+weekly_opt: 0.49
+breakeven_opt: 0.435
+breakeven_eco: 0.549
+offline_opt: 0.324
+offline_eco: 0.374
+saving of tool vs best global fixed rule: 12.9%
+saving of breakeven_opt vs best global fixed rule: 18.8%
+saving of offline_opt vs best global fixed rule: 39.5%
+saving of best_fixed_hindsight_per_repo vs best global fixed rule: 18.5%
+saving of breakeven_opt vs dependabot weekly+semver: 25.0%
+saving of opt vs eco grouping (breakeven): 20.7%; (offline): 13.2%
+online gap: breakeven_opt / offline_opt = 1.342
+  immediate single: tests/update 1.527, PRs/update 1.000, mean delay days/update 0.00, coalesced 0
+  every:7   semver: tests/update 0.751, PRs/update 0.314, mean delay days/update 4.06, coalesced 1113
+  breakeven opt   : tests/update 0.372, PRs/update 0.163, mean delay days/update 8.76, coalesced 2477
+  offline   opt   : tests/update 0.392, PRs/update 0.176, mean delay days/update 3.10, coalesced 2269
+  tool      tool  : tests/update 0.587, PRs/update 0.254, mean delay days/update 3.77, coalesced 1425
+  best fixed global (every:1 eco): tests/update 0.804, PRs/update 0.288, mean delay days/update 0.44
+  best fixed per repo (hindsight): tests/update 0.546, PRs/update 0.230, mean delay days/update 3.61
+per repo breakeven_opt relative cost: median 0.523, q25 0.404, q75 0.775; repos worse than immediate: 12 of 121
+per repo breakeven_opt / best fixed in hindsight: median 1.055; repos where breakeven_opt is cheaper: 41 of 121
+== sensitivity to delay cost (dorfman_rerun)
+delta=0.0111: best_fixed_global=0.406, best_fixed_hindsight_per_repo=0.362, tool=0.386, weekly_opt=0.431, breakeven_opt=0.309, offline_opt=0.258  best global = ('every:30', 'semver')
+delta=0.0333: best_fixed_global=0.536, best_fixed_hindsight_per_repo=0.437, tool=0.467, weekly_opt=0.490, breakeven_opt=0.435, offline_opt=0.324  best global = ('every:1', 'eco')
+delta=0.1429: best_fixed_global=0.567, best_fixed_hindsight_per_repo=0.538, tool=0.557, weekly_opt=0.781, breakeven_opt=0.685, offline_opt=0.444  best global = ('every:1', 'eco')
+== failure-handling procedure (delta = 1/30)
+bisect_rerun  : best_fixed_global=0.444, tool=0.389, breakeven_opt=0.385, offline_opt=0.288  best global = ('every:14', 'eco')
+dorfman       : best_fixed_global=0.663, tool=0.627, breakeven_opt=0.648, offline_opt=0.468  best global = ('every:1', 'eco')
+dorfman_rerun : best_fixed_global=0.536, tool=0.467, breakeven_opt=0.435, offline_opt=0.324  best global = ('every:1', 'eco')
+== robustness: costs evaluated with the independence model
+best_fixed_global=0.784, tool=0.761, breakeven_opt=0.769, offline_opt=0.596  best global = ('every:1', 'semver')
+saving breakeven_opt vs best global: 1.9%
+== static weekly rounds (q from decision model, b = 0)
+rounds (n>=2): 996, size median 4, max 46, rounds solved by full MILP (n<=14): 940 (94.4%), rounds with n>14: 56 from 24 repos
+rounds with n>14 by ecosystem: {'npm_and_yarn': 20, 'go_modules': 10, 'maven': 6, 'cargo': 5, 'bun': 3, 'pip': 3, 'uv': 2, 'bundler': 2, 'composer': 2, 'github_actions': 1, 'gradle': 1, 'other': 1}
+dorfman: patch=0.722, semver=0.480, eco=0.452, dp=0.404, milp=0.404, milp_major1=0.440, semver_opt=0.466
+  DP above MILP in 0 rounds, max 0.00%, MILP time median 0.003s max 15.31s, DP time max 0.36ms
+  opt saving vs eco: 10.5%, vs semver: 15.8%, price of 'max one major per PR': 8.8%
+bisect: patch=0.711, semver=0.441, eco=0.381, dp=0.360, milp=0.360, milp_major1=0.401, semver_opt=0.438
+  DP above MILP in 10 rounds, max 1.75%, MILP time median 0.003s max 26.45s, DP time max 6.86ms
+  opt saving vs eco: 5.5%, vs semver: 18.4%, price of 'max one major per PR': 11.3%
+== MILP scaling (bisect, synthetic q ~ Beta(0.6, 4))
+n=  4 cols=    15 milp_s=  0.002 exact=True dp/milp=1.0000 milp/lp=1.0000 dp_ms=0.04
+n=  6 cols=    63 milp_s=  0.004 exact=True dp/milp=1.0000 milp/lp=1.0035 dp_ms=0.07
+n=  8 cols=   255 milp_s=  0.010 exact=True dp/milp=1.0000 milp/lp=1.0014 dp_ms=0.12
+n= 10 cols=  1023 milp_s=  0.068 exact=True dp/milp=1.0005 milp/lp=1.0017 dp_ms=0.17
+n= 12 cols=  4095 milp_s=  1.358 exact=True dp/milp=1.0014 milp/lp=1.0071 dp_ms=0.27
+n= 14 cols= 16383 milp_s=  8.659 exact=True dp/milp=1.0066 milp/lp=1.0064 dp_ms=0.35
+n= 16 cols=   806 milp_s=  0.026 exact=False dp/milp=1.0016 milp/lp=1.0028 dp_ms=0.49
+n= 20 cols=  1528 milp_s=  0.049 exact=False dp/milp=1.0039 milp/lp=1.0001 dp_ms=0.77
+n= 30 cols=  4942 milp_s=  0.342 exact=False dp/milp=1.0041 milp/lp=1.0000 dp_ms=1.89
+n= 50 cols= 22067 milp_s=  4.138 exact=False dp/milp=1.0043 milp/lp=1.0001 dp_ms=21.13
+max over instances: dp/milp=1.0149; restricted milp/lp=1.0064
+== real test runs (local npm installs + test commands, cached in results/validate)
+rounds usable: 14, rounds with broken base: 1, runs: 66, test minutes: 434, updates: 36
+single-update fail rate 0.528 vs mean q 0.476
+groups: 15, group fails iff some member fails: 13, group fails with no failing member: 0, group passes with a failing member: 2
+Dorfman tests, realized (predicted), relative to one PR per update: single=1.000 (1.000), eco=1.028 (1.137), semver=0.889 (0.902), opt=0.889 (0.902)
+== robustness: minimax regret over S1 noisy-OR+rerun, S2 noisy-OR no rerun, S3 independent
+rounds with 2<=n<=12: 921; aggregate regret % vs each scenario's optimum (S1/S2/S3), mean over rounds of the worst-case regret %
+  single   136.70  75.08  47.26 | worst 136.70 | per-round worst mean 179.39
+  eco       11.90   6.69  12.06 | worst  12.06 | per-round worst mean 10.26
+  semver    17.77   9.80  11.91 | worst  17.77 | per-round worst mean 24.42
+  opt_S1     0.00   1.71   8.05 | worst   8.05 | per-round worst mean  5.86
+  opt_S2    14.67   0.00   5.92 | worst  14.67 | per-round worst mean 10.59
+  opt_S3    46.03   8.07   0.00 | worst  46.03 | per-round worst mean 33.41
+  robust     3.50   1.95   5.75 | worst   5.75 | per-round worst mean  4.97
+replay (121 repos, delta=1/30): cost relative to one PR per update under each scenario
+  global rules chosen on train: S1: every:30 semver; robust: every:7 semver
+  S1: best global (hindsight) 0.536, per-repo hindsight 0.440, tool_S1 0.467, tool_S2 0.502, tool_S3 0.605, tool_robust 0.472, global_S1 0.557, global_robust 0.580 | robust vs matched tool +1.2%, nominal vs matched +0.0%, robust vs best global -11.9%, nominal vs best global -12.9%
+  S2: best global (hindsight) 0.663, per-repo hindsight 0.586, tool_S1 0.626, tool_S2 0.627, tool_S3 0.653, tool_robust 0.620, global_S1 0.742, global_robust 0.706 | robust vs matched tool -1.2%, nominal vs matched -0.2%, robust vs best global -6.6%, nominal vs best global -5.6%
+  S3: best global (hindsight) 0.784, per-repo hindsight 0.690, tool_S1 0.761, tool_S2 0.758, tool_S3 0.750, tool_robust 0.748, global_S1 0.850, global_robust 0.829 | robust vs matched tool -0.2%, nominal vs matched +1.5%, robust vs best global -4.6%, nominal vs best global -2.9%

@@ -1,0 +1,703 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{url}
+
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+
+\title{When and How to Batch Dependency Updates:\\
+Cost-Optimal Grouping of Dependabot Pull Requests}
+
+\author{\IEEEauthorblockN{\.{I}sa \"{O}lmez}
+\IEEEauthorblockA{Department of Computer Engineering\\
+Akdeniz University, Antalya, T\"{u}rkiye}}
+
+\maketitle
+
+\begin{abstract}
+Dependency bots open one pull request (PR) per new release, and every PR costs a
+continuous-integration (CI) run. Grouping saves PRs, but a group
+fails if any member breaks the build, and waiting to collect a group delays updates. We formulate when to release dependency updates and how to group them as an
+optimization problem that combines group testing with lot sizing. On 12\,640 Dependabot PRs
+with CI results from 141 GitHub repositories we fit a noisy-OR breakage model in which a PR
+fails because of an update or a common cause such as a broken base branch;
+it predicts held-out PRs better than an independence model, which overestimates group
+failures (42\% predicted vs.\ 36\% observed). We show that Hwang's ordered-partition
+dynamic program stays optimal for Dorfman retesting with a common cause, that this
+structure breaks for bisection, where we use a set-partitioning MILP, and that flush-all
+release schedules are shortest paths. On the held-out updates of 121
+repositories, an online break-even rule with optimal groups has an expected cost of 0.44 of
+one PR per update, 18.8\% less than the best of 16 fixed rules chosen in hindsight (0.54) but no
+better than the best rule per repository in hindsight. The per-repository \texttt{dependabot.yml} settings of our tool \texttt{depgroup} cost 0.47. The savings of the timing rule
+shrink to a few percent under an independence model or without reruns, but settings chosen
+per repository beat the best global rule under all three failure models (by 3--13\%).
+\end{abstract}
+
+\begin{IEEEkeywords}
+dependency management, Dependabot, continuous integration, group testing, mixed-integer programming, dynamic programming
+\end{IEEEkeywords}
+
+\section{Introduction}
+Bots such as Dependabot open a pull request (PR) for every new release of a dependency.
+Each PR triggers a continuous integration (CI) run and has to be looked at and merged.
+Developers find this volume tedious and ask for grouped PRs \cite{he2023dependabot}, and
+Dependabot now lets a repository group updates in \texttt{dependabot.yml} by ecosystem,
+name pattern and semantic-versioning (semver) level, and choose a daily, weekly or monthly
+schedule \cite{dependabotdocs}. Grouping has a price: if one update in a group breaks the
+build, the whole group fails and the culprit has to be found by testing parts of it again.
+Waiting longer to collect a larger group has a price too: the repository lags behind its
+dependencies. Today these settings are chosen by rules of thumb such as ``group minor and
+patch updates weekly, keep majors separate''.
+
+We treat the choice as an optimization problem. A PR is a test of the set of updates it
+contains, so grouping is a group-testing problem in the sense of Dorfman
+\cite{dorfman1943}, with a different breakage probability for every update. Deciding
+\emph{when} to release a group adds a lot-sizing dimension \cite{wagner1958}: every
+release costs CI runs, every day of waiting costs lag, and updates of the same dependency
+that arrive while waiting collapse into one.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item A model of the expected cost of batching dependency updates: CI runs under two
+failure-handling procedures, delay, and coalescing of repeated updates (Section~\ref{sec:model}).
+\item A breakage model estimated from 12\,640 bot PRs in 141 GitHub repositories, in which
+a PR fails either because of an update or because of a common cause such as a broken base
+branch or a flaky job (a noisy-OR). It predicts held-out PRs better than an independence
+model, which overestimates how often groups fail (Section~\ref{sec:est}).
+\item Exact methods matched to the structure: an $O(n^2)$ ordered-partition dynamic program
+(DP) that, as a corollary of Hwang's result, remains optimal with a common cause, a set-partitioning MILP for side
+constraints and for bisection, where the ordered structure breaks, and a shortest-path
+formulation of flush-all release schedules (Section~\ref{sec:method}).
+\item A replay of the held-out update streams of 121 repositories comparing fixed
+rules, the configurations our tool recommends, an online break-even policy and the best
+flush-all schedule with foresight, with sensitivity to the delay cost and to the failure model (Section~\ref{sec:results}).
+\item A minimax-regret version of the grouping MILP and of the configuration choice, and the
+finding that a configuration chosen per repository, nominally or robustly, beats the best
+global rule under all three failure models we consider (Section~\ref{sec:results}).
+\item \texttt{depgroup}, a command-line tool that recommends a \texttt{dependabot.yml}
+configuration for a repository from its own history.
+\end{enumerate}
+
+\section{Related Work}
+\textbf{Dependency bots.} Automated update PRs make developers update more often
+\cite{mirhosseini2017}, but developers are slow to update without them \cite{kula2018}.
+He et al.\ studied 502\,752 Dependabot PRs in 1\,823 projects and found that the PR volume
+leads developers to reconfigure or abandon the bot, and that grouped PRs are wanted
+\cite{he2023dependabot}. Dependabot's compatibility score, the share of other repositories
+whose CI passed on the same update, cannot be computed for 83\% of the updates studied for
+lack of crowd data \cite{rombaut2024crowd}.
+None of these studies optimises how updates are grouped or scheduled.
+
+\textbf{Batch testing in CI.} Najafi et al.\ batch commits and bisect failing batches, and
+use a risk model to test risky commits alone \cite{najafi2019bisecting}. Beheshtian et al.\
+compare batching and bisection strategies \cite{beheshtian2022batch}. Fallahzadeh et al.\ run
+batches in parallel and note that batching with bisection reduces feedback time when fewer
+than 40\% of builds fail \cite{fallahzadeh2023parallel}. These works batch commits with a project-wide failure
+rate and a fixed batch size. Our units are dependency updates with individual
+probabilities, our groups are PRs that also cost review, and we decide when to release.
+
+\textbf{Group testing and lot sizing.} Dorfman pooled blood samples and retested the members
+of positive pools \cite{dorfman1943}. For items with different probabilities, Hwang showed
+that an optimal Dorfman partition consists of groups that are contiguous when items are
+sorted by probability, and found it by dynamic programming \cite{hwang1975}; we use this
+result and extend it to a common cause. Risk-based group testing optimises Dorfman schemes for subjects
+with different risks and imperfect tests \cite{aprahamian2019risk}, and informative retesting
+uses covariates to decode positive pools \cite{bilder2010informative}. Noisy group testing
+\cite{aldridge2019group} studies tests that can be positive although no member is defective;
+our common cause $b$ is such a false positive, with a rate that does not depend on the group.
+Unlike these works, our tests also cost review, a rerun can clear a false positive, and we
+decide when to release. The release decision resembles the dynamic lot-size
+problem of Wagner and Whitin \cite{wagner1958}, and our online rule follows the break-even
+logic of ski rental \cite{karlin1988}. Flaky tests, one source of common-cause failures, are
+studied in \cite{luo2014flaky}.
+
+\section{Problem Formulation}\label{sec:model}
+\subsection{One round}
+A round has $n$ pending updates $i=1,\dots,n$ of one package ecosystem (Dependabot groups are
+configured per ecosystem; multi-ecosystem groups, added in 2025, are not studied here). Opening a PR with update set $S$ and running CI is one
+\emph{test}, of unit cost; the unit stands for one CI run plus the attention a PR needs.
+Update $i$ breaks CI with probability $q_i$, independently of the others, and the PR fails
+for a common cause with probability $b$. The PR fails with probability
+\begin{equation}\label{eq:pi}
+\pi(S)=1-(1-b)\prod_{i\in S}(1-q_i).
+\end{equation}
+If a group fails, the culprits must be found; the cost of fixing a broken update is the same
+under every grouping and is left out. We study two procedures. \emph{Dorfman}: open one PR per
+member. \emph{Bisection}: split the group into halves recursively, ordered by $q$, until
+the failing updates are isolated. The expected number of tests is
+\begin{equation}\label{eq:dorf}
+F_D(S)=1+|S|\,\pi(S)\quad(|S|\ge2),\qquad F(\{i\})=1,
+\end{equation}
+for Dorfman, and a recursion for bisection (in the code; exact for $b=0$, an approximation for $b>0$; every bisection result we
+report uses reruns, where the recursion is evaluated at $b=0$ and is exact). We also consider that the
+developer recognises a common-cause failure from the log and simply reruns the PR; then
+every test costs $1/(1-b)$ in expectation and we write $F^{r}(S)=F(S;b{=}0)/(1-b)$. This treats the common cause as
+an independent event on every run (a flaky job); a cause that persists across reruns, such as a
+broken base branch or secrets missing on bot PRs, is closer to the procedure without reruns,
+which we therefore also report.
+
+The round problem is to partition $\{1,\dots,n\}$ into groups $\mathcal{G}$ minimising
+$\sum_{G\in\mathcal{G}}F(G)$, possibly subject to side constraints: updates that must travel
+together (packages that require each other's new versions), at most $k$ major updates per PR, and at most
+$L$ PRs per round.
+
+\textbf{Decision variables and the round model.} Let $\mathcal{C}$ be the family of
+feasible groups (nonempty subsets of one ecosystem's pending updates that respect the
+side constraints) and $x_G\in\{0,1\}$ indicate that group $G\in\mathcal{C}$ is opened as a PR:
+\begin{align}
+\min_{x}\;& \textstyle\sum_{G\in\mathcal{C}} F(G)\,x_G \label{eq:sp}\\
+\text{s.t. }& \textstyle\sum_{G\ni i} x_G = 1 \quad \forall i, \qquad
+\textstyle\sum_{G} x_G \le L, \qquad x_G\in\{0,1\}. \nonumber
+\end{align}
+$F$ is nonlinear in the members of a group, but each column carries its own constant
+cost, so the model is a linear set-partitioning integer program.
+
+\subsection{Release timing}
+Updates arrive over a horizon of days $d=1,\dots,T$. An update that arrives while an earlier
+version of the same dependency is pending replaces it (only the newest version is tested),
+and the delay counts from the first pending arrival. We therefore index items by dependency
+key $k\in K$ rather than by version: $A_{kd}=1$ if a version of $k$ arrives on day $d$, and
+$q_{kd}$ is the risk of the newest version of $k$ that has arrived by day $d$. A release on
+day $d$ ships what arrived before day $d$.
+
+\textbf{Decision variables.} $z_d\in\{0,1\}$: day $d$ is a release day; $u_{kd}\in\{0,1\}$:
+key $k$ is shipped on day $d$; $w_{kd}\in\{0,1\}$: key $k$ is pending at the start of day $d$;
+$x_{Gd}\in\{0,1\}$: group $G\subseteq K$ is opened as a PR on day $d$, with cost
+$F_d(G)$ computed from the $q_{kd}$.
+\begin{align}
+\min\;& \textstyle\sum_{d}\sum_{G} F_d(G)\,x_{Gd}\;+\;\delta\sum_{k,d} w_{kd} \label{eq:dyn}\\
+\text{s.t. }& w_{k,d+1}\ge w_{kd}-u_{kd},\quad w_{k,d+1}\ge A_{kd},\quad w_{k1}=0, \nonumber\\
+& u_{kd}\le w_{kd},\quad u_{kd}\le z_d,\quad \textstyle\sum_{G\ni k}x_{Gd}=u_{kd}, \nonumber\\
+& w_{kT}=u_{kT},\quad z_T=1, \nonumber\\
+& \text{round constraints of \eqref{eq:sp} on each day.}\nonumber
+\end{align}
+The first constraints carry a key forward until it ships and make it pending once a version
+arrives; the delay term counts, for every key, the days on which it waits ($w_{kd}=1$). At the
+horizon $T$ everything pending ships. The model is a time-indexed set-partitioning MILP with
+exponentially many columns per day; since it contains \eqref{eq:sp} as a special case
+(all updates arrive on day 1 and $T=2$), it is at least as hard. In the replay we measure delay from the exact arrival time
+rather than in whole days. $1/\delta$ is the number of days of delay of one update that the
+developer trades for one PR; we use $1/\delta\in\{7,30,90\}$ days.
+
+\subsection{Structure}
+\begin{proposition}\label{prop:rerun}
+With reruns, the optimal grouping does not depend on $b$.
+\end{proposition}
+\begin{proof}
+$F^{r}(G)=F(G;0)/(1-b)$ for every $G$, so every partition's cost is scaled by the same factor.
+\end{proof}
+
+\begin{proposition}[Ordered partitions]\label{prop:order}
+For the Dorfman procedure \eqref{eq:dorf} with any common-cause probability $b\in[0,1)$, some
+optimal partition consists of groups that are contiguous in the order of nondecreasing $q_i$,
+and it is found by a dynamic program in $O(n^2)$ time. This is a direct corollary of Hwang's
+result \cite{hwang1975}, not a new theorem.
+\end{proposition}
+\begin{proof}[Proof sketch]
+$F_D(G)=1+|G|-(1-b)|G|\prod_{i\in G}(1-q_i)$. Hwang's exchange argument for $b=0$
+\cite{hwang1975} swaps two items between groups; group sizes do not change, so only the
+product terms change, and here every product term carries the same positive factor $1-b$.
+The sign of the change, and hence the argument, is the same. A swap between a group and a singleton changes only the
+group's product term, since a singleton costs 1 with or without $b$. The DP over prefixes of the
+sorted order is the one of \cite{hwang1975}. We also checked the claim against exhaustive
+enumeration of all set partitions on 40 random instances with $n\le7$ (unit tests).
+\end{proof}
+
+\begin{proposition}\label{prop:bisect}
+For bisection, contiguous groups are not always optimal.
+\end{proposition}
+\begin{proof}
+For $q=(0.075,0.187,0.221,0.270,0.339,0.342)$ and $b=0$, the best contiguous partition costs 4.700 tests; $\{0.075,0.187,0.221,0.339\},\{0.270,0.342\}$ costs 4.679.
+\end{proof}
+
+\begin{proposition}[Flush-all release schedule]\label{prop:sp}
+If every release ships everything that is pending, an optimal schedule with known arrivals is a
+shortest path on the days $d_0<\dots<d_m$: node $d$ means ``everything that arrived before
+day $d$ is shipped'', edge $(s,t)$ costs the optimal round cost of the updates that arrived in
+$[s,t)$ plus their delay. Only days right after an arrival day need to be considered.
+\end{proposition}
+\begin{proof}[Proof sketch]
+The cost \eqref{eq:dyn} is a sum over releases of terms that depend only on the updates
+arriving between consecutive releases. Moving a release earlier to the day after the last
+arrival it ships does not change its groups and reduces delay.
+\end{proof}
+This is the structure of the Wagner--Whitin model \cite{wagner1958}. We limit edges to 60
+days, so the schedule is optimal among those that ship every update within 60 days.
+
+We solve \eqref{eq:dyn} only within flush-all schedules, separately for each ecosystem
+(Proposition~\ref{prop:sp}); schedules that release part of the pending updates are not
+searched. In the replay this schedule is planned with the decision model and knows the future
+arrivals, not the evaluation model, so it is a reference for the value of foresight, not the
+optimum of \eqref{eq:dyn}; with bisection its round costs come from the DP heuristic.
+
+\textbf{Problem classes.} The round problem with the Dorfman procedure is solvable in
+polynomial time (Proposition~\ref{prop:order}); with bisection, or with side constraints, we
+solve it as a set-partitioning integer program, and so is its minimax-regret version
+\eqref{eq:rob}. The full release problem \eqref{eq:dyn} is a time-indexed MILP; restricted to
+flush-all schedules it becomes a shortest path (Proposition~\ref{prop:sp}).
+
+\section{Method}\label{sec:method}
+\subsection{Estimating the breakage probabilities}\label{sec:est}
+We estimate $q_i$ and $b$ from CI results. A PR's outcome is the combined status of all
+checks on the first commit of the PR as fetched (Dependabot may have rebased it, but a
+human commit would come later); FAILURE or ERROR is a failure.
+For repository $r$,
+\begin{equation}
+b_r=\sigma(\beta_0+u_r),\qquad q_i=\sigma(w^\top x_i+v_r),
+\end{equation}
+with $x_i$ the semver level (patch, minor, major; a 0.x minor bump counts as major) and the
+ecosystem, and repository effects $u_r,v_r$ with an $L_2$ penalty. The likelihood of a PR
+with update set $S$ is that of \eqref{eq:pi}. Grouped PRs identify $b_r$ apart from $v_r$ (in
+repositories without grouped PRs, 54 of 141, only the penalty and the semver contrasts separate them):
+the common cause does not grow with group size. We compare this \emph{noisy-OR} model with the
+same model without $b_r$ (\emph{independent}) and with a per-repository failure rate of
+single-update PRs (\emph{repo rate}). All three are fitted on the oldest 70\% of each
+repository's PRs and scored on the newest 30\%.
+
+\subsection{Optimization methods}
+\begin{table}[t]
+\caption{Methods and their role}\label{tab:methods}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Method & Role \\ \midrule
+Ordered-partition DP & round optimum, Dorfman (Prop.~\ref{prop:order}) \\
+Set-partitioning MILP & side constraints, bisection, \eqref{eq:rob} \\
+Shortest path over days & flush-all schedule (Prop.~\ref{prop:sp}) \\
+Break-even rule & online release timing \\
+\texttt{depgroup} & per-repository \texttt{dependabot.yml} \\
+Fixed rules & baselines \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{MILP.} Columns are candidate groups $G$ with cost $F(G)$ and a binary variable
+$x_G$; each update is covered exactly once, $\sum_G x_G\le L$ when the number of PRs is
+limited, and columns that violate the per-PR limit on majors are not generated. Must-together
+updates are merged into one item beforehand. With all subsets of an ecosystem's
+updates as columns ($2^n-1$, up to $n=14$) the model is exact; for larger rounds we restrict
+the columns to all contiguous blocks of the $q$-order and all subsets of up to three updates.
+The restricted model is then a heuristic: its LP relaxation bounds only the restricted
+problem, not the true optimum, and column generation would be needed for a valid bound.
+We solve it with HiGHS \cite{highs2018} through SciPy
+\cite{scipy2020}. Since $F$ is nonlinear in the group's members, the column formulation is
+the natural linear one.
+
+\textbf{Robust grouping.} The failure model is uncertain, so we also take a set of scenarios
+$s\in\mathcal{S}$, each a choice of breakage model and procedure with its own cost $F_s$ and
+optimum $\mathrm{OPT}_s$ (from the DP), and minimise the largest relative regret:
+\begin{align}
+\min_{x,\,t}\;& t \label{eq:rob}\\
+\text{s.t. }& \textstyle\sum_{G\ni i} x_G = 1\quad \forall i, \nonumber\\
+& \textstyle\sum_{G} F_s(G)\,x_G \le (1+t)\,\mathrm{OPT}_s\quad \forall s\in\mathcal{S}, \nonumber\\
+& x_G\in\{0,1\},\ t\ge 0. \nonumber
+\end{align}
+This adds one continuous variable and $|\mathcal{S}|$ rows to \eqref{eq:sp} and stays a MILP;
+the ordered structure of Proposition~\ref{prop:order} is lost, because the scenarios sort the
+updates differently. We check it against enumeration of all partitions (unit tests). For
+configurations the same criterion is applied by enumeration: for each ecosystem
+\texttt{depgroup} evaluates the 12 settings (daily, weekly, monthly $\times$ four groupings)
+under every scenario on the training period and keeps the one with the smallest maximum
+relative regret (option \texttt{--robust}; by default it minimises the cost under S1).
+
+\textbf{Online timing.} The break-even rule keeps updates pending and releases them, grouped
+optimally, as soon as the accumulated delay cost of the pending updates reaches the expected
+cost of the round. This is the break-even logic of ski rental \cite{karlin1988}: rent
+(wait) until the rent paid equals the price of buying (releasing). We do not claim a
+competitive ratio, because waiting also changes what the round costs.
+
+\textbf{Baselines.} One PR per update at arrival (Dependabot's behaviour without groups); and
+every combination of a fixed interval (1, 7, 14, 30 days) with a grouping rule: one PR per
+update, patch updates grouped, minor and patch grouped with majors alone (the common
+advice), or one PR per ecosystem. We report the best of these 16 rules over all repositories,
+and the best rule for each repository chosen in hindsight.
+
+\textbf{\texttt{depgroup}.} Dependabot cannot express an arbitrary partition, only a schedule
+and groups by semver level or name pattern. The tool therefore picks, for each ecosystem
+separately, the interval (daily, weekly, monthly) and grouping (none, patch, minor+patch,
+all) that minimise the replayed cost of the repository's own past updates, and prints the
+\texttt{dependabot.yml} snippet; it also groups the currently open PRs with the DP.
+In the evaluation, the choice is made on the training period only.
+
+\section{Experimental Setup}\label{sec:setup}
+\textbf{Data.} A stratified sample of GitHub repositories (nine languages $\times$ three
+star ranges, 100 to 20\,000 stars, pushed after 2026-11-01; in each stratum a random page of
+search results sorted by last update, so recently active repositories are favoured), drawn in
+two waves (seeds 7 and 8): 160 repositories with at least 20 Dependabot PRs ever at sampling time. For each we
+fetched every Dependabot PR opened since 2025-01-01 (at most 500) with its title, the updates
+listed in its body, its dates and state, and the CI status of its first commit. Twelve
+repositories reached the cap of 500 PRs; for them the PRs kept are those returned first by
+GitHub search, not necessarily the newest, so their held-out streams may have gaps. 147
+repositories had Dependabot PRs in this window (23 of them fewer than 20) and 141 had CI
+results: 12\,640 PRs (2\,200 grouped, in 87 repositories) with 29\,169 updates
+(npm 8\,067, GitHub Actions 4\,580, Go 2\,804, Cargo 2\,560, \ldots). Updates pinned to commit
+SHAs have no semver level and form a separate class. Of the single-update PRs, 24.3\% fail CI
+on their first commit (patch 18.4\%, minor 22.6\%, major 36.7\%); of the grouped ones (median
+four updates), 35.7\%. The label is noisy: 1\,289 of the 3\,320 failing PRs were merged anyway,
+which points to optional or flaky checks, and only 8.6\% of PRs received a human commit.
+
+\textbf{Replay.} For each repository with at least five held-out updates (121 repositories,
+7\,083 updates), the updates of the newest 30\% of its PRs are replayed under every policy,
+separately for each ecosystem. Every policy ships what is still pending at the end of the
+observation window (2026-12-13), a horizon known in advance, so no online policy can exploit
+the end of the data. Decisions use the breakage model fitted on the oldest 70\%; costs are
+evaluated with the model fitted on all PRs, our best estimate of the truth, and, as a
+robustness check, with the independent model. Because this model has also seen the held-out
+PRs, the replay compares policies under a fitted model, not on observed outcomes; only the
+real test runs below use observed outcomes. The default procedure is Dorfman with reruns
+of common-cause failures; we also report Dorfman without reruns and bisection with reruns.
+The arrival times are those of the repositories' existing Dependabot configuration, which may
+already batch or delay updates; the replay therefore compares policies on the same stream,
+not against what the repositories actually paid.
+
+\textbf{Parameters.} Delay cost $1/\delta\in\{7,30,90\}$ days per PR (default 30);
+temporal split 70/30 per repository; flush-all release intervals at most 60 days; $L_2$ penalty
+1 on repository effects and 0.01 on coefficients; MILP with all subsets for up to 14 updates,
+otherwise contiguous blocks plus subsets of up to three updates, HiGHS time limit 60\,s
+(120\,s in the scaling study); fixed intervals 1, 7, 14 and 30 days.
+
+\textbf{Rounds.} The side constraints (at most $L$ PRs, at most one major per PR) are used
+only in this static analysis, not in the replay or the tool. For the static analysis we batch each repository's held-out updates weekly per
+ecosystem, which gives real rounds, and solve them with $b=0$ (Proposition~\ref{prop:rerun}).
+
+\textbf{Real test runs.} To check the model against real builds, we reran held-out npm updates
+of three JavaScript repositories locally (soul, mercurius, DOMPurify; the test commands are in
+\texttt{experiments/validate\_real.py}). For each weekly round of single-update PRs we check
+out the default branch as of that week, install its locked dependencies, run the tests on
+the base, then apply each update alone and each group chosen by the policies with
+\texttt{npm install} and run the tests again. A local run differs from the repository's CI
+(another Node version and operating system, no secrets), so this checks the failure model
+on a small sample rather than reproducing CI.
+
+\textbf{Environment.} Intel Core i5-13500H, 32\,GB RAM, Windows~10, Python 3.11.9, NumPy 2.2.5,
+SciPy 1.15.3 (HiGHS), pandas 3.0.2; data fetched on 2026-12-12 with the GitHub CLI.
+\texttt{experiments/run\_all.py} regenerates every table and figure in about 15 minutes
+from the fetched data and the cached validation runs.
+
+\section{Results and Discussion}\label{sec:results}
+\subsection{Breakage model}
+\begin{table}[t]
+\caption{Held-out PRs (newest 30\%): log loss, Brier score, mean predicted vs.\ observed failure rate}\label{tab:est}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{single (3\,056)} & \multicolumn{3}{c}{grouped (738)} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Model & loss & Brier & pred. & loss & Brier & pred. \\ \midrule
+repo rate   & 0.510 & 0.163 & 0.236 & 0.834 & 0.244 & 0.569 \\
+independent & 0.510 & 0.163 & 0.212 & 0.534 & 0.168 & 0.419 \\
+noisy-OR    & \textbf{0.489} & \textbf{0.157} & 0.241 & \textbf{0.492} & \textbf{0.162} & 0.322 \\ \midrule
+observed    &  &  & 0.243 &  &  & 0.358 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\columnwidth]{figs/fig_calibration.pdf}
+\caption{Calibration on held-out grouped PRs (bins of predicted probability with at least
+five PRs).}\label{fig:cal}
+\end{figure}
+
+The noisy-OR model has the best held-out scores on single and grouped PRs
+(Table~\ref{tab:est}). Models without a common cause attribute every failure to updates and
+therefore predict that groups fail much more often than they do: the per-repository rate
+predicts 56.9\% and the independent model 41.9\% for grouped PRs that failed 35.8\% of the
+time (Fig.~\ref{fig:cal}). The noisy-OR model errs in the other direction: it predicts 32.2\%,
+so it slightly underestimates how often groups fail, and the savings from grouping reported
+below are optimistic to that extent. The common-cause probability
+is large: its median over repositories is 0.155 (interquartile range 0.087--0.306), and 10\%
+of repositories exceed 0.54. Update-specific risk is small for patch and minor updates and
+large for majors; for an npm dependency in a typical repository $q$ is 0.020 (patch), 0.053
+(minor) and 0.346 (major). GitHub Actions updates almost never break CI by themselves
+($q<0.01$); their failures are explained by the common cause.
+
+\subsection{Release timing and grouping}\label{sec:timing}
+\begin{table}[t]
+\caption{Replay of 7\,083 held-out updates in 121 repositories ($1/\delta=30$ days, Dorfman
+with reruns). Cost relative to one PR per update.}\label{tab:replay}
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & tests/upd. & PRs/upd. & delay (d) & cost \\ \midrule
+One PR per update & 1.527 & 1.000 & 0.00 & 1.000 \\
+Weekly, minor+patch grouped & 0.751 & 0.314 & 4.06 & 0.580 \\
+Best fixed rule (daily, per eco.) & 0.804 & 0.288 & 0.44 & 0.536 \\
+Best rule per repo (hindsight) & 0.546 & 0.230 & 3.61 & 0.437 \\
+\texttt{depgroup} configuration & 0.587 & 0.254 & 3.77 & 0.467 \\
+Break-even + optimal groups & 0.372 & 0.163 & 8.76 & 0.435 \\
+Flush-all schedule (foresight) & 0.392 & 0.176 & 3.10 & 0.324 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_policies.pdf}
+\caption{Expected cost of release policies, split into CI runs and delay ($1/\delta=30$).}\label{fig:pol}
+\end{figure}
+
+Table~\ref{tab:replay} and Fig.~\ref{fig:pol} give the main result. All costs here are
+expected costs under the evaluation model, not observed CI runs. One PR per update costs
+1.53 tests per update, because every PR is rerun after a common-cause failure. The common
+advice, weekly with minor and patch updates grouped, cuts the cost by 42\% (0.580). The best
+of the 16 fixed rules over all repositories, daily with one PR per ecosystem, costs 0.536. The
+break-even rule with optimal groups costs 0.435, 18.8\% less than the best fixed rule and
+25.0\% less than the common advice. The best flush-all schedule chosen with foresight of the
+arrivals costs 0.324, 39.5\% less than the best fixed rule, so knowing the arrivals is worth a
+further 26\% over the online rule; the gap shows how much a better online rule could still
+gain. Optimal grouping matters on its own: with the same timing it is 20.7\% (break-even) and
+13.2\% (flush-all) cheaper than one PR per ecosystem. Coalescing contributes as well: under the
+break-even rule 2\,477 updates were superseded by a newer version of the same dependency
+before release and never tested. The break-even rule pays for its fewer tests with delay: 8.8
+days per update on average against 4.1 for the weekly rule.
+
+Per repository, the break-even policy costs a median 0.523 of the default (interquartile range
+0.404--0.775), and it is worse than the default in 12 of 121 repositories. Against the fixed
+rule that is best for each repository in hindsight its median ratio is 1.055, and it is
+cheaper in only 41 of 121; in aggregate the two cost the same (0.435 vs.\ 0.437). The online
+rule thus needs no tuning but does not beat a well-chosen fixed rule; its advantage over the
+best \emph{global} rule comes from adapting to each repository. The \texttt{depgroup}
+configuration, chosen on the training period among what \texttt{dependabot.yml} can express,
+costs 0.467: 12.9\% less than the best global rule, 7\% more than the hindsight-best rule
+per repository.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_delta.pdf}
+\caption{Sensitivity to the delay cost: relative cost against the number of days of delay of
+one update that are worth one PR.}\label{fig:delta}
+\end{figure}
+
+\textbf{Delay cost.} Fig.~\ref{fig:delta} varies $\delta$. When delay is cheap
+($1/\delta=90$), the break-even rule costs 0.309 against 0.406 for the best fixed rule
+(monthly, minor+patch grouped), and the flush-all schedule with foresight 0.258. When delay is
+expensive ($1/\delta=7$), it loses to the best fixed rule (0.685 vs.\ 0.567): it waits until
+the delay paid equals the cost of a round, while releasing daily would have been cheaper.
+The schedule with foresight stays well below every rule (0.444).
+
+\textbf{Failure handling and robustness.} The default procedure assumes that a common-cause
+failure disappears on a rerun. Without reruns (every failed group is split), groups are
+riskier and the savings almost vanish: best fixed rule 0.663, \texttt{depgroup} 0.627,
+break-even 0.648 (2.3\% saving), flush-all 0.468. With bisection and reruns the costs are
+lower (0.444, 0.389, 0.385, 0.288). If costs are evaluated with the independence model
+instead of the noisy-OR model, groups look riskier and the advantage of the break-even rule
+over the best fixed rule falls from 18.8\% to 1.9\% (0.769 vs.\ 0.784), while the flush-all
+schedule stays 24\% below it (0.596). The size of the saving therefore depends strongly on
+the failure model and on how common-cause failures are handled.
+
+\subsection{Rounds: DP, MILP and side constraints}
+\begin{table}[t]
+\caption{Weekly rounds with $2\le n\le14$ updates (940 rounds): total expected tests relative to
+one PR per update}\label{tab:static}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Procedure & patch & min+pat & eco & DP & MILP & $\le$1 major \\ \midrule
+Dorfman   & 0.722 & 0.480 & 0.452 & 0.404 & 0.404 & 0.440 \\
+Bisection & 0.711 & 0.441 & 0.381 & 0.360 & 0.360 & 0.401 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Batching the held-out updates weekly gives 996 real rounds with at least two updates (median 4,
+up to 46). For the Dorfman procedure the DP and the MILP agree on all 940 rounds small enough
+for the full MILP (94.4\%), as Proposition~\ref{prop:order} predicts; the optimum is 10.5\%
+cheaper than one PR per ecosystem and 15.8\% cheaper than grouping minor and patch updates
+(Table~\ref{tab:static}). For bisection the contiguous DP is suboptimal in 10 rounds, by at
+most 1.75\%, so the MILP is needed for exactness but the DP is a near-optimal heuristic. A
+team rule of at most one major update per PR costs 8.8\% (Dorfman) and 11.3\% (bisection)
+more tests. Keeping every major alone and grouping the rest optimally (0.466) is barely
+better than grouping minor and patch updates (0.480): the saving of the optimum comes from
+grouping majors with low-risk updates where that pays.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\columnwidth]{figs/fig_scaling.pdf}
+\caption{Solve time on synthetic rounds (bisection, $q\sim\mathrm{Beta}(0.6,4)$, three seeds).}\label{fig:scal}
+\end{figure}
+
+\textbf{Scaling.} The full set-partitioning MILP has $2^n-1$ columns; it solves rounds of
+up to 12 updates in about 1\,s and 14 updates in 9\,s (Fig.~\ref{fig:scal}; times vary by
+about a factor of two between runs), which covers
+94\% of the real rounds. With restricted columns it solves 50 updates in 4\,s; on these
+instances the integer solution is within 0.7\% of the LP relaxation of the restricted model,
+which bounds only the restricted problem. The DP takes about 20\,ms at $n=50$ and is within
+1.5\% of the MILP on every synthetic instance. The 56 real rounds with more than 14 updates
+come from 24 repositories, most of them npm (20) and Go (10).
+
+\subsection{Robustness to the failure model}
+\begin{table}[t]
+\caption{Minimax regret over three failure models: S1 noisy-OR with reruns (default), S2
+noisy-OR without reruns, S3 independent. Top: 921 weekly rounds ($2\le n\le12$), extra tests
+over each scenario's optimum (\%). Bottom: replay of 121 repositories, cost relative to one PR
+per update.}\label{tab:rob}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rounds: grouping & S1 & S2 & S3 & worst \\ \midrule
+one PR per ecosystem      & 11.9 & 6.7 & 12.1 & 12.1 \\
+optimal for S1 (nominal)  & 0.0 & 1.7 & 8.1 & 8.1 \\
+optimal for S3            & 46.0 & 8.1 & 0.0 & 46.0 \\
+minimax regret \eqref{eq:rob} & 3.5 & 2.0 & 5.8 & \textbf{5.8} \\ \midrule
+Replay: configuration & S1 & S2 & S3 & \\ \midrule
+best global rule (hindsight)   & 0.536 & 0.663 & 0.784 & \\
+\texttt{depgroup}, nominal (S1) & 0.467 & 0.626 & 0.761 & \\
+\texttt{depgroup}, matched to scenario & 0.467 & 0.627 & 0.750 & \\
+\texttt{depgroup}, minimax regret & 0.472 & \textbf{0.620} & \textbf{0.748} & \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Section~\ref{sec:timing} showed that the savings depend on the failure model. Table~\ref{tab:rob}
+treats the model as uncertain. In the rounds, the grouping that is optimal for the default
+scenario needs 8.1\% more tests than necessary if the independent model is true, and the
+grouping that is optimal for the independent model needs 46\% more if the default is true.
+The minimax-regret grouping \eqref{eq:rob} is never more than 5.8\% from the optimum of any
+scenario, at a price of 3.5\% under the default; the mean over rounds of the worst-case
+regret falls from 5.9\% to 5.0\%. Choosing one grouping per round is thus fairly robust
+already, and the robust model trades a little expected saving for a smaller worst case.
+
+For configurations, the result is stronger, but it is not due to the robust criterion. The
+per-repository setting that \texttt{depgroup} picks on the training period beats the best
+global rule, chosen in hindsight on the test period, in all three scenarios, whether it is
+picked for S1 alone (by 12.9\%, 5.6\% and 2.9\%) or with the minimax criterion (by 11.9\%,
+6.6\% and 4.6\%). The minimax choice is within 1.2\% of the setting picked with the true
+scenario, so it changes the result only slightly: it trades 1\% under S1 for 1--2\% under S2
+and S3. The saving that survives every failure model therefore comes from choosing the
+configuration per repository, not from a better global rule; how large it is depends on the
+model, but its sign does not.
+
+\subsection{Real test runs}
+\begin{table}[t]
+\caption{Real local test runs: 14 weekly rounds, 36 npm updates in three repositories.
+Dorfman tests (one per group, plus one per member if the group fails).}\label{tab:val}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & single & eco & min+pat & opt \\ \midrule
+realized tests  & 36 & 37 & 32 & 32 \\
+predicted (model) & 36 & 40.9 & 32.5 & 32.5 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+The real runs took 66 builds and about seven hours of test time. One round was dropped
+because its base already failed (a test of the repository itself). In the other 14 rounds,
+19 of the 36 updates broke the tests or the install when applied alone (53\%; the model's
+mean $q$ for them is 0.48: these rounds are rich in major updates). For 13 of the 15 groups
+that were tested, the group failed exactly when at least one member failed alone, as the
+model assumes. The two exceptions are informative: three Babel~8 packages failed to install
+alone because of peer-dependency conflicts but passed together, which is the
+must-travel-together constraint of Section~\ref{sec:model}; and one update timed out alone
+but passed in the group. With the realized outcomes, the optimal grouping needs 32 tests
+against 36 for one PR per update, and one PR per ecosystem needs 37; the model predicted
+32.5 and 40.9 (Table~\ref{tab:val}). Because most of these updates are majors with high
+$q$, the optimal grouping mostly keeps them apart, and the saving is small. The sample is
+far too small to estimate the size of the saving, but it supports the two assumptions the
+optimization rests on: group failure is the OR of member failures, and high-risk updates
+are better tested alone.
+
+\subsection{Discussion}\label{sec:disc}
+\textbf{What the breakage model tells us.} The independence model has no common cause, so it
+attributes every failure of a PR to its updates; each $q_i$ absorbs part of the common cause,
+and a group with many updates is charged for it many times. This is why it overestimates how
+often groups fail. The size of $b$ suggests that failures unrelated to the update are common
+and depend on the environment and on the state of the base branch; some are transient,
+others persist. One consequence is that a red build carries little information for low- and
+medium-risk updates: for an npm patch update $q=0.020$ against a median $b=0.155$, so most
+failing patch PRs fail for a reason that has nothing to do with the update. CI quality also
+differs widely between repositories ($b$ from 0.06 to 0.54 between the 10th and 90th
+percentiles).
+
+\textbf{Where the saving comes from.} The largest share comes from grouping. Every PR pays the
+common-cause cost on its own; a group pays it once for all its members. Grouping alone,
+released daily, brings the cost from 1.00 to 0.54, while waiting without grouping only reaches
+0.81. Waiting matters through grouping: it lets more updates accumulate in the pool and
+eliminates intermediate versions (2\,477 updates were never tested), which increases the
+saving per test. This also explains the behaviour of the break-even rule. When delay is cheap
+($1/\delta=90$), waiting builds larger groups and more coalescing, and the rule wins (0.309
+vs.\ 0.406). When delay is expensive ($1/\delta=7$), the rule still waits until the delay cost
+equals the cost of a round, but the delay penalty grows faster than the group, and the bill
+ends up higher than releasing daily (0.685 vs.\ 0.567).
+
+\textbf{How far the results can be trusted.} The strongest evidence is that a configuration
+chosen per repository beats the best global rule under all three failure models we tried,
+and that in 13 of the 15 real test groups the group failed exactly when one of its members
+failed alone, as the OR model assumes. The weakest points are that the real runs cover only
+three npm repositories and 36 updates, and that the rerun assumption has limited support:
+only 5.6\% of the 3\,320 bot PRs that failed on their first commit passed later without a
+human commit, although this may also mean that most were never rerun. In my own projects a
+red build is first inspected in the log to separate a transient or environmental failure from
+a real break, rather than rerun blindly.
+
+\textbf{The main lesson.} The saving does not come from one clever rule for everyone but from
+adapting to each repository's noise and risk profile. When the failure model is uncertain,
+bounding the worst case is the sensible goal: if it is not known which model to trust, a wrong
+choice can cost between 8\% and 46\% extra tests, and the 3.5\% that the minimax-regret
+grouping costs under the default model is worth paying as an insurance premium.
+
+\textbf{Practical advice.} If a single default must be given, the common practice of weekly
+releases with minor and patch updates grouped is reasonable, although in our replay daily
+releases with one PR per ecosystem were 8\% cheaper. Because delay tolerance and CI stability
+differ between repositories, a split by the cost of delay is more consistent. If freshness
+matters (an active product, security or compliance), release daily with one PR per ecosystem.
+If delay can be tolerated (internal tools, slow release cycles), release weekly or even
+monthly with minor and patch updates grouped, which reduces review load and lets intermediate
+versions drop out. A strict limit of one major update per PR costs 8.8--11.3\% more tests and
+should not be imposed by default without a team standard. GitHub Actions updates almost never
+break the build by themselves ($q<0.01$), so they can be grouped in one PR and released less
+often; when such a PR fails, the workflow, environment or permissions should be checked first.
+
+\section{Conclusion and Limitations}\label{sec:concl}
+CI failures of dependency-bot PRs do not always come from the updated package, and a model
+that ignores this overestimates how often grouped PRs fail and misleads decisions about
+waiting and grouping. Using real CI results of bot PRs, including grouped ones, we modelled
+failures with a noisy-OR model and compared grouping and timing rules with the existing
+practice. Failures unrelated to the update are common (median $b=0.155$, from 0.06 to 0.54
+across repositories). The 18.8\% advantage of the break-even rule falls to about 2\% when the
+failure model or the rerun assumption changes, but the advantage of a configuration chosen per
+repository remains in every scenario; robust (minimax-regret) grouping and \texttt{depgroup}
+give the best balance between cost and risk.
+
+Four limitations matter most. First, the noisy-OR model treats the updates in a group as
+independent given the common cause. Grouped updates can affect each other: in our real runs,
+three Babel~8 packages failed to install alone but passed together. The model also
+underestimates group failures (32\% predicted vs.\ 36\% observed), so the savings are
+optimistic to that extent. Second, CI status is a noisy signal of update-caused breakage.
+Flaky tests, outages of external services and an already broken build cannot always be told
+apart from real incompatibilities in historical records, which affects the estimates most in
+repositories with unstable CI. Third, the default evaluation assumes that common-cause
+failures are cleared by a rerun. Our data do not support this well: only 5.6\% of the failing
+bot PRs passed later without a human commit, although many were probably never rerun. Without
+reruns the advantage of the break-even rule drops from 18.8\% to 2.3\%, so how developers and
+pipelines retry builds changes the net gain of waiting and grouping. Fourth, costs are
+model-based estimates in one unit that lumps CI runs and review effort together. Real costs
+depend on build time, the weight of the test suite and the review queue; telemetry on run
+times and review delays would allow a sharper analysis.
+
+The remaining limitations concern scope rather than the core mechanism: $\delta$ is a
+preference, not a measurement; only repositories with at least 20 Dependabot PRs were studied;
+Renovate was not studied; and only flush-all release schedules were searched.
+
+\section*{Code and Data}
+Code and data: \url{https://github.com/Olmezisa/dep-grouping}. \texttt{python experiments/run\_all.py} regenerates every table and figure;
+\texttt{experiments/summarize.py} prints every number quoted here.
+
+\section*{Use of AI Tools}
+I carried out this project together with an AI assistant (Claude, Anthropic). I chose the topic
+among the candidates we discussed, took the decisions on scope and on which weaknesses to
+address, and directed the work; the assistant wrote and tested the code, ran the experiments,
+produced the figures and the graphical abstract, and drafted the technical sections of this
+paper. The interpretation and critical discussion in Section~\ref{sec:disc} and the
+conclusions and choice of limitations in Section~\ref{sec:concl} are my own ideas; the
+assistant translated them into English and checked them against the results.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

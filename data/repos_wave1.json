@@ -1,0 +1,422 @@
+[
+ {
+  "full_name": "thewca/worldcubeassociation.org",
+  "lang": "Ruby",
+  "stars": 418,
+  "bucket": "100-500",
+  "dependabot_prs": 4752
+ },
+ {
+  "full_name": "aethai/ro3emu-server",
+  "lang": "C#",
+  "stars": 209,
+  "bucket": "100-500",
+  "dependabot_prs": 25
+ },
+ {
+  "full_name": "sparklemotion/sqlite3-ruby",
+  "lang": "Ruby",
+  "stars": 848,
+  "bucket": "500-2000",
+  "dependabot_prs": 121
+ },
+ {
+  "full_name": "llm-d/llm-d-router",
+  "lang": "Go",
+  "stars": 507,
+  "bucket": "500-2000",
+  "dependabot_prs": 162
+ },
+ {
+  "full_name": "apache/hudi",
+  "lang": "Java",
+  "stars": 6410,
+  "bucket": "2000-20000",
+  "dependabot_prs": 54
+ },
+ {
+  "full_name": "storytold/craft-libs",
+  "lang": "Rust",
+  "stars": 651,
+  "bucket": "500-2000",
+  "dependabot_prs": 56
+ },
+ {
+  "full_name": "neilotoole/sq",
+  "lang": "Go",
+  "stars": 2584,
+  "bucket": "2000-20000",
+  "dependabot_prs": 457
+ },
+ {
+  "full_name": "getsentry/sentry-php",
+  "lang": "PHP",
+  "stars": 1918,
+  "bucket": "500-2000",
+  "dependabot_prs": 91
+ },
+ {
+  "full_name": "pressly/goose",
+  "lang": "Go",
+  "stars": 11916,
+  "bucket": "2000-20000",
+  "dependabot_prs": 211
+ },
+ {
+  "full_name": "AmineDjeghri/personal-os-setup",
+  "lang": "Python",
+  "stars": 688,
+  "bucket": "500-2000",
+  "dependabot_prs": 37
+ },
+ {
+  "full_name": "WordPress/mcp-adapter",
+  "lang": "PHP",
+  "stars": 1966,
+  "bucket": "500-2000",
+  "dependabot_prs": 89
+ },
+ {
+  "full_name": "rsasaki0109/visloc-rs",
+  "lang": "Rust",
+  "stars": 432,
+  "bucket": "100-500",
+  "dependabot_prs": 31
+ },
+ {
+  "full_name": "mantisbt/mantisbt",
+  "lang": "PHP",
+  "stars": 1818,
+  "bucket": "500-2000",
+  "dependabot_prs": 102
+ },
+ {
+  "full_name": "croffasia/itsaplan",
+  "lang": "TypeScript",
+  "stars": 3341,
+  "bucket": "2000-20000",
+  "dependabot_prs": 25
+ },
+ {
+  "full_name": "diyhue/diyHue",
+  "lang": "Python",
+  "stars": 1841,
+  "bucket": "500-2000",
+  "dependabot_prs": 27
+ },
+ {
+  "full_name": "yamcs/yamcs",
+  "lang": "Java",
+  "stars": 346,
+  "bucket": "100-500",
+  "dependabot_prs": 66
+ },
+ {
+  "full_name": "tokenfunplus/cove",
+  "lang": "TypeScript",
+  "stars": 277,
+  "bucket": "100-500",
+  "dependabot_prs": 26
+ },
+ {
+  "full_name": "owncloud/ocis",
+  "lang": "Go",
+  "stars": 2216,
+  "bucket": "2000-20000",
+  "dependabot_prs": 1442
+ },
+ {
+  "full_name": "nitrite/nitrite-java",
+  "lang": "Java",
+  "stars": 920,
+  "bucket": "500-2000",
+  "dependabot_prs": 757
+ },
+ {
+  "full_name": "lalabase/lalabase",
+  "lang": "Ruby",
+  "stars": 174,
+  "bucket": "100-500",
+  "dependabot_prs": 31
+ },
+ {
+  "full_name": "asciimoo/nogon",
+  "lang": "Go",
+  "stars": 6445,
+  "bucket": "2000-20000",
+  "dependabot_prs": 182
+ },
+ {
+  "full_name": "IvoryHeart/herdr-world",
+  "lang": "TypeScript",
+  "stars": 117,
+  "bucket": "100-500",
+  "dependabot_prs": 20
+ },
+ {
+  "full_name": "oppia/oppia",
+  "lang": "Python",
+  "stars": 7037,
+  "bucket": "2000-20000",
+  "dependabot_prs": 33
+ },
+ {
+  "full_name": "cure53/DOMPurify",
+  "lang": "JavaScript",
+  "stars": 17583,
+  "bucket": "2000-20000",
+  "dependabot_prs": 308
+ },
+ {
+  "full_name": "akitaonrails/FrankMD",
+  "lang": "JavaScript",
+  "stars": 596,
+  "bucket": "500-2000",
+  "dependabot_prs": 123
+ },
+ {
+  "full_name": "semaphoreui/semaphore",
+  "lang": "Go",
+  "stars": 14545,
+  "bucket": "2000-20000",
+  "dependabot_prs": 109
+ },
+ {
+  "full_name": "weg-li/weg-li",
+  "lang": "Ruby",
+  "stars": 281,
+  "bucket": "100-500",
+  "dependabot_prs": 39
+ },
+ {
+  "full_name": "the-blue-alliance/the-blue-alliance",
+  "lang": "Python",
+  "stars": 456,
+  "bucket": "100-500",
+  "dependabot_prs": 5278
+ },
+ {
+  "full_name": "BrighterCommand/Brighter",
+  "lang": "C#",
+  "stars": 2496,
+  "bucket": "2000-20000",
+  "dependabot_prs": 1851
+ },
+ {
+  "full_name": "apache/gravitino",
+  "lang": "Java",
+  "stars": 3473,
+  "bucket": "2000-20000",
+  "dependabot_prs": 380
+ },
+ {
+  "full_name": "deadlock-mod-manager/deadlock-mod-manager",
+  "lang": "TypeScript",
+  "stars": 676,
+  "bucket": "500-2000",
+  "dependabot_prs": 94
+ },
+ {
+  "full_name": "pyrevitlabs/pyRevit",
+  "lang": "Python",
+  "stars": 2126,
+  "bucket": "2000-20000",
+  "dependabot_prs": 280
+ },
+ {
+  "full_name": "gre/react-native-view-shot",
+  "lang": "TypeScript",
+  "stars": 2962,
+  "bucket": "2000-20000",
+  "dependabot_prs": 136
+ },
+ {
+  "full_name": "caura-ai/caura",
+  "lang": "Python",
+  "stars": 579,
+  "bucket": "500-2000",
+  "dependabot_prs": 350
+ },
+ {
+  "full_name": "tryzealot/zealot",
+  "lang": "Ruby",
+  "stars": 1379,
+  "bucket": "500-2000",
+  "dependabot_prs": 1745
+ },
+ {
+  "full_name": "TheCodeTraveler/AsyncAwaitBestPractices",
+  "lang": "C#",
+  "stars": 1854,
+  "bucket": "500-2000",
+  "dependabot_prs": 262
+ },
+ {
+  "full_name": "jihadkhawaja/Egroo",
+  "lang": "C#",
+  "stars": 180,
+  "bucket": "100-500",
+  "dependabot_prs": 44
+ },
+ {
+  "full_name": "Fody/PropertyChanged",
+  "lang": "C#",
+  "stars": 1965,
+  "bucket": "500-2000",
+  "dependabot_prs": 426
+ },
+ {
+  "full_name": "python-social-auth/social-app-django",
+  "lang": "Python",
+  "stars": 2152,
+  "bucket": "2000-20000",
+  "dependabot_prs": 74
+ },
+ {
+  "full_name": "PerpetualSoftware/pad",
+  "lang": "Go",
+  "stars": 215,
+  "bucket": "100-500",
+  "dependabot_prs": 169
+ },
+ {
+  "full_name": "promptfoo/modelaudit",
+  "lang": "Python",
+  "stars": 139,
+  "bucket": "100-500",
+  "dependabot_prs": 66
+ },
+ {
+  "full_name": "Arie/serveme",
+  "lang": "Ruby",
+  "stars": 102,
+  "bucket": "100-500",
+  "dependabot_prs": 23
+ },
+ {
+  "full_name": "weppos/publicsuffix-ruby",
+  "lang": "Ruby",
+  "stars": 668,
+  "bucket": "500-2000",
+  "dependabot_prs": 47
+ },
+ {
+  "full_name": "Apps2Samsung/Apps2Samsung",
+  "lang": "C#",
+  "stars": 2927,
+  "bucket": "2000-20000",
+  "dependabot_prs": 21
+ },
+ {
+  "full_name": "apache/pulsar",
+  "lang": "Java",
+  "stars": 15382,
+  "bucket": "2000-20000",
+  "dependabot_prs": 137
+ },
+ {
+  "full_name": "MaterializeInc/materialize",
+  "lang": "Rust",
+  "stars": 6424,
+  "bucket": "2000-20000",
+  "dependabot_prs": 4015
+ },
+ {
+  "full_name": "ZoneMinder/zoneminder",
+  "lang": "PHP",
+  "stars": 6006,
+  "bucket": "2000-20000",
+  "dependabot_prs": 48
+ },
+ {
+  "full_name": "quick-perf/quickperf",
+  "lang": "Java",
+  "stars": 542,
+  "bucket": "500-2000",
+  "dependabot_prs": 52
+ },
+ {
+  "full_name": "tarlepp/symfony-flex-backend",
+  "lang": "PHP",
+  "stars": 286,
+  "bucket": "100-500",
+  "dependabot_prs": 1619
+ },
+ {
+  "full_name": "caxlsx/caxlsx",
+  "lang": "Ruby",
+  "stars": 654,
+  "bucket": "500-2000",
+  "dependabot_prs": 66
+ },
+ {
+  "full_name": "EverMind-AI/EverOS",
+  "lang": "Python",
+  "stars": 14090,
+  "bucket": "2000-20000",
+  "dependabot_prs": 26
+ },
+ {
+  "full_name": "petergoldstein/dalli",
+  "lang": "Ruby",
+  "stars": 3109,
+  "bucket": "2000-20000",
+  "dependabot_prs": 35
+ },
+ {
+  "full_name": "lattice-writer/lattice",
+  "lang": "Rust",
+  "stars": 604,
+  "bucket": "500-2000",
+  "dependabot_prs": 26
+ },
+ {
+  "full_name": "Pi-in-Go/PiG",
+  "lang": "Go",
+  "stars": 963,
+  "bucket": "500-2000",
+  "dependabot_prs": 62
+ },
+ {
+  "full_name": "dafny-lang/dafny",
+  "lang": "C#",
+  "stars": 3707,
+  "bucket": "2000-20000",
+  "dependabot_prs": 85
+ },
+ {
+  "full_name": "sirixdb/sirix",
+  "lang": "Java",
+  "stars": 1223,
+  "bucket": "500-2000",
+  "dependabot_prs": 305
+ },
+ {
+  "full_name": "Stranger6667/jsonschema",
+  "lang": "Rust",
+  "stars": 843,
+  "bucket": "500-2000",
+  "dependabot_prs": 395
+ },
+ {
+  "full_name": "OpenAdaptAI/OpenAdapt",
+  "lang": "Python",
+  "stars": 1923,
+  "bucket": "500-2000",
+  "dependabot_prs": 109
+ },
+ {
+  "full_name": "dotnet/runtime",
+  "lang": "C#",
+  "stars": 18493,
+  "bucket": "2000-20000",
+  "dependabot_prs": 87
+ },
+ {
+  "full_name": "AlaSQL/alasql",
+  "lang": "JavaScript",
+  "stars": 7299,
+  "bucket": "2000-20000",
+  "dependabot_prs": 306
+ }
+]

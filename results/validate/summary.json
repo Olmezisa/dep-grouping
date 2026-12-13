@@ -1,0 +1,113 @@
+{
+ "rounds": 14,
+ "base_broken": 1,
+ "runs": 66,
+ "minutes": 434.1316529631614,
+ "updates": 36,
+ "single_fail_rate": 0.5277777777777778,
+ "mean_q": 0.4764152416990411,
+ "interaction": {
+  "groups": 15,
+  "consistent": 13,
+  "group_fail_no_member": 0,
+  "member_fail_group_pass": 2
+ },
+ "realized_tests": {
+  "single": 36.0,
+  "eco": 37.0,
+  "semver": 32.0,
+  "opt": 32.0
+ },
+ "predicted_tests": {
+  "single": 36.0,
+  "eco": 40.94158467587296,
+  "semver": 32.48301549961044,
+  "opt": 32.48301549961044
+ },
+ "rounds_detail": [
+  {
+   "repo": "cure53/DOMPurify",
+   "week": "2964",
+   "n": 2,
+   "fails": 1
+  },
+  {
+   "repo": "cure53/DOMPurify",
+   "week": "2966",
+   "n": 2,
+   "fails": 1
+  },
+  {
+   "repo": "cure53/DOMPurify",
+   "week": "2968",
+   "n": 4,
+   "fails": 3
+  },
+  {
+   "repo": "cure53/DOMPurify",
+   "week": "2969",
+   "n": 2,
+   "fails": 1
+  },
+  {
+   "repo": "cure53/DOMPurify",
+   "week": "2970",
+   "n": 2,
+   "fails": 2
+  },
+  {
+   "repo": "cure53/DOMPurify",
+   "week": "2971",
+   "n": 3,
+   "fails": 3
+  },
+  {
+   "repo": "mercurius-js/mercurius",
+   "week": "2962",
+   "n": 2,
+   "fails": 2
+  },
+  {
+   "repo": "mercurius-js/mercurius",
+   "week": "2963",
+   "n": 3,
+   "fails": 2
+  },
+  {
+   "repo": "mercurius-js/mercurius",
+   "week": "2964",
+   "n": 3,
+   "fails": 1
+  },
+  {
+   "repo": "mercurius-js/mercurius",
+   "week": "2965",
+   "n": 2,
+   "fails": 1
+  },
+  {
+   "repo": "mercurius-js/mercurius",
+   "week": "2966",
+   "n": 2,
+   "fails": 1
+  },
+  {
+   "repo": "mercurius-js/mercurius",
+   "week": "2967",
+   "n": 2,
+   "fails": 1
+  },
+  {
+   "repo": "thevahidal/soul",
+   "week": "2969",
+   "n": 4,
+   "fails": 0
+  },
+  {
+   "repo": "thevahidal/soul",
+   "week": "2970",
+   "n": 3,
+   "fails": 0
+  }
+ ]
+}

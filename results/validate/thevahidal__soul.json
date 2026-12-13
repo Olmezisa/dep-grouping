@@ -1,0 +1,325 @@
+{
+ "repo": "thevahidal/soul",
+ "rounds": {
+  "2969": {
+   "runs": {
+    "base": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 29.684117317199707
+    },
+    "0": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 29.54088568687439
+    },
+    "1": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 29.26676630973816
+    },
+    "2": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 30.4913489818573
+    },
+    "3": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 32.06391978263855
+    },
+    "0,1,3": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 31.030211687088013
+    },
+    "0,1,2,3": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 30.236918449401855
+    }
+   },
+   "base": "3dd9d8359638c443019aed9e0d0db11f10b049b8",
+   "before": "2026-12-03T00:00:00Z",
+   "q": [
+    0.017439647267139462,
+    0.017439647267139462,
+    0.3181212258398255,
+    0.04757224778805336
+   ],
+   "updates": [
+    [
+     "eslint-config-prettier",
+     "10.1.8",
+     "10.1.9",
+     "patch"
+    ],
+    [
+     "joi",
+     "18.3.1",
+     "18.3.2",
+     "patch"
+    ],
+    [
+     "dotenv",
+     "17.4.2",
+     "18.0.10",
+     "major"
+    ],
+    [
+     "cross-spawn",
+     "7.0.6",
+     "7.1.2",
+     "minor"
+    ]
+   ],
+   "groups": {
+    "single": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ]
+    ],
+    "eco": [
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    "semver": [
+     [
+      0,
+      1,
+      3
+     ],
+     [
+      2
+     ]
+    ],
+    "opt": [
+     [
+      0,
+      1,
+      3
+     ],
+     [
+      2
+     ]
+    ]
+   }
+  },
+  "2970": {
+   "runs": {
+    "base": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 28.874003171920776
+    },
+    "0": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 28.68505549430847
+    },
+    "1": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 28.675418376922607
+    },
+    "2": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 28.938196659088135
+    },
+    "0,1,2": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 29.927540063858032
+    }
+   },
+   "base": "eec7a2580394a11bac38d04ab987f0cf61932031",
+   "before": "2026-12-10T00:00:00Z",
+   "q": [
+    0.04757224778805336,
+    0.017439647267139462,
+    0.017439647267139462
+   ],
+   "updates": [
+    [
+     "globals",
+     "17.9.0",
+     "17.15.0",
+     "minor"
+    ],
+    [
+     "ws",
+     "8.23.0",
+     "8.23.1",
+     "patch"
+    ],
+    [
+     "lint-staged",
+     "17.6.2",
+     "17.6.3",
+     "patch"
+    ]
+   ],
+   "groups": {
+    "single": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "eco": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "semver": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "opt": [
+     [
+      0,
+      1,
+      2
+     ]
+    ]
+   }
+  },
+  "2971": {
+   "runs": {
+    "base": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "    \u001b[90m    |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 10 |\u001b[39m\n     \u001b[90m 11 |\u001b[39m \u001b[36mconst\u001b[39m envVarsSchema \u001b[33m=\u001b[39m \u001b[33mJoi\u001b[39m\u001b[33m.\u001b[39mobject()\n     \u001b[90m 12 |\u001b[39m   \u001b[33m.\u001b[39mkeys({\u001b[0m\n\n      at W (node_modules/dotenv/dist/index.cjs:6:151)\n      at Object.M [as configDotenv] (node_modules/dotenv/dist/index.cjs:6:1119)\n      at Object.Y [as config] (node_modules/dotenv/dist/index.cjs:6:1226)\n      at Object.config (src/config/index.js:9:8)\n      at Object.require (src/index.js:12:16)\n      at Object.require (src/websocket.test.js:6:13)\n\n    console.log\n      Initial user is already created\n\n      at log (src/controllers/auth/user.js:383:15)\n\n  \u25cf websocket \u203a hardening \u203a closes the connection when a message exceeds maxPayload\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 1009\n    Received: 1006\n\n    \u001b[0m \u001b[90m 243 |\u001b[39m       \u001b[36mconst\u001b[39m closed \u001b[33m=\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m((resolve) \u001b[33m=>\u001b[39m ws\u001b[33m.\u001b[39monce(\u001b[32m'close'\u001b[39m\u001b[33m,\u001b[39m resolve))\u001b[33m;\u001b[39m\n     \u001b[90m 244 |\u001b[39m       ws\u001b[33m.\u001b[39msend(\u001b[32m'x'\u001b[39m\u001b[33m.\u001b[39mrepeat(config\u001b[33m.\u001b[39mwebsocket\u001b[33m.\u001b[39mmaxPayload \u001b[33m+\u001b[39m \u001b[35m1\u001b[39m))\u001b[33m;\u001b[39m\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 245 |\u001b[39m       expect(\u001b[36mawait\u001b[39m closed)\u001b[33m.\u001b[39mtoBe(\u001b[35m1009\u001b[39m)\u001b[33m;\u001b[39m\n     \u001b[90m     |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 246 |\u001b[39m     })\u001b[33m;\u001b[39m\n     \u001b[90m 247 |\u001b[39m\n     \u001b[90m 248 |\u001b[39m     it(\u001b[32m'rejects browser origins not in the CORS whitelist'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\u001b[0m\n\n      at Object.toBe (src/websocket.test.js:245:28)\n\n\nSummary of all failing tests\nFAIL src/websocket.test.js\n  \u25cf websocket \u203a hardening \u203a closes the connection when a message exceeds maxPayload\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 1009\n    Received: 1006\n\n    \u001b[0m \u001b[90m 243 |\u001b[39m       \u001b[36mconst\u001b[39m closed \u001b[33m=\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m((resolve) \u001b[33m=>\u001b[39m ws\u001b[33m.\u001b[39monce(\u001b[32m'close'\u001b[39m\u001b[33m,\u001b[39m resolve))\u001b[33m;\u001b[39m\n     \u001b[90m 244 |\u001b[39m       ws\u001b[33m.\u001b[39msend(\u001b[32m'x'\u001b[39m\u001b[33m.\u001b[39mrepeat(config\u001b[33m.\u001b[39mwebsocket\u001b[33m.\u001b[39mmaxPayload \u001b[33m+\u001b[39m \u001b[35m1\u001b[39m))\u001b[33m;\u001b[39m\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 245 |\u001b[39m       expect(\u001b[36mawait\u001b[39m closed)\u001b[33m.\u001b[39mtoBe(\u001b[35m1009\u001b[39m)\u001b[33m;\u001b[39m\n     \u001b[90m     |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 246 |\u001b[39m     })\u001b[33m;\u001b[39m\n     \u001b[90m 247 |\u001b[39m\n     \u001b[90m 248 |\u001b[39m     it(\u001b[32m'rejects browser origins not in the CORS whitelist'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\u001b[0m\n\n      at Object.toBe (src/websocket.test.js:245:28)\n\n\nTest Suites: 1 failed, 22 passed, 23 total\nTests:       1 failed, 309 passed, 310 total\nSnapshots:   0 total\nTime:        27.41 s, estimated 28 s\nRan all test suites.\nForce exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?\n",
+     "secs": 29.342727661132812
+    }
+   },
+   "base": "9083ac4a109dd7ddbc3412c5b63d752a286abfa3",
+   "before": "2026-12-17T00:00:00Z",
+   "q": [
+    0.04757224778805336,
+    0.04757224778805336,
+    0.3181212258398255,
+    0.017439647267139462
+   ],
+   "updates": [
+    [
+     "eslint-config-prettier",
+     "10.1.9",
+     "10.2.0",
+     "minor"
+    ],
+    [
+     "eslint",
+     "10.8.1",
+     "10.16.0",
+     "minor"
+    ],
+    [
+     "yargs",
+     "17.7.3",
+     "18.2.1",
+     "major"
+    ],
+    [
+     "prettier",
+     "3.10.1",
+     "3.10.2",
+     "patch"
+    ]
+   ],
+   "groups": {
+    "single": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ]
+    ],
+    "eco": [
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    "semver": [
+     [
+      0,
+      1,
+      3
+     ],
+     [
+      2
+     ]
+    ],
+    "opt": [
+     [
+      0,
+      1,
+      3
+     ],
+     [
+      2
+     ]
+    ]
+   }
+  }
+ }
+}

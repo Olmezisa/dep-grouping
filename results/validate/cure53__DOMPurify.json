@@ -1,0 +1,578 @@
+{
+ "repo": "cure53/DOMPurify",
+ "rounds": {
+  "2964": {
+   "runs": {
+    "base": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 54.33374905586243
+    },
+    "0": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "\n> dompurify@3.4.17 lint\n> xo src/*.ts\n\n\n> dompurify@3.4.17 prebuild\n> rimraf dist\n\n\n> dompurify@3.4.17 build\n> npm run build:types && npm run build:rolldown && npm run build:fix-types && npm run build:cleanup\n\n\n> dompurify@3.4.17 build:types\n> tsc -p config/tsconfig.json --outDir dist/types --declaration --emitDeclarationOnly\n\n\n> dompurify@3.4.17 build:rolldown\n> rolldown -c config/rolldown.config.js\n\n[log] <DIR>/purify.js.map  asset \u2502 size: 49.85 kB\n[log] <DIR>/purify.js      chunk \u2502 size: 88.58 kB\n[log] <DIR>/purify.min.js.map  asset \u2502 size: 47.57 kB\n[log] <DIR>/purify.min.js      chunk \u2502 size: 29.79 kB\n[log] <DIR>/purify.es.mjs.map  asset \u2502 size: 49.86 kB\n[log] <DIR>/purify.es.mjs      chunk \u2502 size: 85.76 kB\n[log] <DIR>/purify.cjs.js.map  asset \u2502 size: 49.86 kB\n[log] <DIR>/purify.cjs.js      chunk \u2502 size: 85.77 kB\n[log] <DIR>/purify.es.d.mts  chunk \u2502 size: 0.87 kB\n[log] <DIR>/purify.cjs.d.ts  chunk \u2502 size: 0.87 kB\n[log]\n[success] rolldown v1.2.15 Finished in 1.22 s\n\n> dompurify@3.4.17 build:fix-types\n> node ./scripts/fix-types.js\n\n\n> dompurify@3.4.17 build:cleanup\n> rimraf dist/types\n\n\n> dompurify@3.4.17 test:jsdom\n> cross-env NODE_ENV=test node test/jsdom-node-runner --dot\n\nD:\\depval\\repos\\cure53__DOMPurify\\node_modules\\undici\\lib\\interceptor\\decompress.js:78\n  zstd: createZstdDecompress.bind(null, { params: { [constants.ZSTD_d_windowLogMax]: 23 } })\n                             ^\n\nTypeError: Cannot read properties of undefined (reading 'bind')\n    at Object.<anonymous> (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\undici\\lib\\interceptor\\decompress.js:78:30)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\undici\\index.js:56:15)\n\nNode.js v22.14.0\n",
+     "secs": 8.386311054229736
+    },
+    "1": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 52.568279504776
+    },
+    "0,1": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "\n> dompurify@3.4.17 lint\n> xo src/*.ts\n\n\n> dompurify@3.4.17 prebuild\n> rimraf dist\n\n\n> dompurify@3.4.17 build\n> npm run build:types && npm run build:rolldown && npm run build:fix-types && npm run build:cleanup\n\n\n> dompurify@3.4.17 build:types\n> tsc -p config/tsconfig.json --outDir dist/types --declaration --emitDeclarationOnly\n\n\n> dompurify@3.4.17 build:rolldown\n> rolldown -c config/rolldown.config.js\n\n[log] <DIR>/purify.js.map  asset \u2502 size: 49.85 kB\n[log] <DIR>/purify.js      chunk \u2502 size: 88.58 kB\n[log] <DIR>/purify.min.js.map  asset \u2502 size: 47.57 kB\n[log] <DIR>/purify.min.js      chunk \u2502 size: 29.79 kB\n[log] <DIR>/purify.es.mjs.map  asset \u2502 size: 49.86 kB\n[log] <DIR>/purify.es.mjs      chunk \u2502 size: 85.76 kB\n[log] <DIR>/purify.cjs.js.map  asset \u2502 size: 49.86 kB\n[log] <DIR>/purify.cjs.js      chunk \u2502 size: 85.77 kB\n[log] <DIR>/purify.es.d.mts  chunk \u2502 size: 0.87 kB\n[log] <DIR>/purify.cjs.d.ts  chunk \u2502 size: 0.87 kB\n[log]\n[success] rolldown v1.2.15 Finished in 1.21 s\n\n> dompurify@3.4.17 build:fix-types\n> node ./scripts/fix-types.js\n\n\n> dompurify@3.4.17 build:cleanup\n> rimraf dist/types\n\n\n> dompurify@3.4.17 test:jsdom\n> cross-env NODE_ENV=test node test/jsdom-node-runner --dot\n\nD:\\depval\\repos\\cure53__DOMPurify\\node_modules\\undici\\lib\\interceptor\\decompress.js:78\n  zstd: createZstdDecompress.bind(null, { params: { [constants.ZSTD_d_windowLogMax]: 23 } })\n                             ^\n\nTypeError: Cannot read properties of undefined (reading 'bind')\n    at Object.<anonymous> (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\undici\\lib\\interceptor\\decompress.js:78:30)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\undici\\index.js:56:15)\n\nNode.js v22.14.0\n",
+     "secs": 8.468930006027222
+    }
+   },
+   "base": "b7e0edc1293359d6ab54dc0ccc9cf9bbdd72aff7",
+   "before": "2026-10-29T00:00:00Z",
+   "q": [
+    0.5991312542626605,
+    0.5991312542626605
+   ],
+   "updates": [
+    [
+     "jsdom",
+     "20.0.0",
+     "30.1.3",
+     "major"
+    ],
+    [
+     "rollup",
+     "2.80.0",
+     "4.64.12",
+     "major"
+    ]
+   ],
+   "groups": {
+    "single": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "eco": [
+     [
+      0,
+      1
+     ]
+    ],
+    "semver": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "opt": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  },
+  "2966": {
+   "runs": {
+    "base": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 54.71411466598511
+    },
+    "0": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 52.267229318618774
+    },
+    "1": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "s:188:17)\n    at onFirstPause (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:216:13)\n    at Generator.next (<anonymous>)\n    at cachedFunction (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:112:22)\n    at cachedFunction.next (<anonymous>)\n    at loadPresetDescriptor (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2194:43)\n    at loadPresetDescriptor.next (<anonymous>)\n    at recursePresetDescriptors (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:1973:31)\n    at recursePresetDescriptors.next (<anonymous>)\n    at file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2053:21\n    at Generator.next (<anonymous>)\n    at loadFullConfig (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2009:5)\n    at loadFullConfig.next (<anonymous>)\n    at transform (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2858:25)\n    at transform.next (<anonymous>)\n    at step (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:269:25)\n    at evaluateAsync (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:291:5)\n    at D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:93:9\n    at new Promise (<anonymous>)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:92:14)\n    at stopHiding - secret - don't use this - v1 (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:37:12)\n    at Object.transformAsync (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2882:53)\n    at preflightCheck (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-47UZeDHQ.js:89:41)\n    at Object.transformCode (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-47UZeDHQ.js:142:11)\n    at async plugin (file:///D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bindingify-input-options-CM8bmcLg.mjs:1758:16)\n    at async plugin.<computed> (file:///D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bindingify-input-options-CM8bmcLg.mjs:2343:12)\n  at aggregateBindingErrorsIntoJsError (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-BJ9uQLIS.mjs:50:18)\n  at unwrapBindingResult (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-BJ9uQLIS.mjs:20:128)\n  at #build (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/rolldown-DWd2aEL4.mjs:146:34)\n  at async bundleInner (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:1027:49)\n  at async bundleWithConfig (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:942:7)\n  at async main (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:1196:3)\n",
+     "secs": 6.974828720092773
+    },
+    "0,1": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "s:188:17)\n    at onFirstPause (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:216:13)\n    at Generator.next (<anonymous>)\n    at cachedFunction (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:112:22)\n    at cachedFunction.next (<anonymous>)\n    at loadPresetDescriptor (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2194:43)\n    at loadPresetDescriptor.next (<anonymous>)\n    at recursePresetDescriptors (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:1973:31)\n    at recursePresetDescriptors.next (<anonymous>)\n    at file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2053:21\n    at Generator.next (<anonymous>)\n    at loadFullConfig (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2009:5)\n    at loadFullConfig.next (<anonymous>)\n    at transform (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2858:25)\n    at transform.next (<anonymous>)\n    at step (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:269:25)\n    at evaluateAsync (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:291:5)\n    at D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:93:9\n    at new Promise (<anonymous>)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:92:14)\n    at stopHiding - secret - don't use this - v1 (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:37:12)\n    at Object.transformAsync (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2882:53)\n    at preflightCheck (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-47UZeDHQ.js:89:41)\n    at Object.transformCode (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-47UZeDHQ.js:142:11)\n    at async plugin (file:///D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bindingify-input-options-CM8bmcLg.mjs:1758:16)\n    at async plugin.<computed> (file:///D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bindingify-input-options-CM8bmcLg.mjs:2343:12)\n  at aggregateBindingErrorsIntoJsError (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-BJ9uQLIS.mjs:50:18)\n  at unwrapBindingResult (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-BJ9uQLIS.mjs:20:128)\n  at #build (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/rolldown-DWd2aEL4.mjs:146:34)\n  at async bundleInner (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:1027:49)\n  at async bundleWithConfig (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:942:7)\n  at async main (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:1196:3)\n",
+     "secs": 6.565790176391602
+    }
+   },
+   "base": "5c7274a6cd4c877a63c78f7ae45657b6a39ea336",
+   "before": "2026-11-12T00:00:00Z",
+   "q": [
+    0.5991312542626605,
+    0.5991312542626605
+   ],
+   "updates": [
+    [
+     "rolldown-plugin-dts",
+     "0.28.8",
+     "0.29.0",
+     "major"
+    ],
+    [
+     "@babel/core",
+     "7.29.7",
+     "8.1.0",
+     "major"
+    ]
+   ],
+   "groups": {
+    "single": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "eco": [
+     [
+      0,
+      1
+     ]
+    ],
+    "semver": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "opt": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  },
+  "2968": {
+   "runs": {
+    "base": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 55.70689058303833
+    },
+    "0": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 53.77649641036987
+    },
+    "1": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "\n> dompurify@3.5.0 lint\n> xo src/*.ts\n\n\n> dompurify@3.5.0 prebuild\n> rimraf dist\n\n\n> dompurify@3.5.0 build\n> npm run build:types && npm run build:rolldown && npm run build:fix-types && npm run build:cleanup\n\n\n> dompurify@3.5.0 build:types\n> tsc -p config/tsconfig.json --outDir dist/types --declaration --emitDeclarationOnly\n\n\n> dompurify@3.5.0 build:rolldown\n> rolldown -c config/rolldown.config.js\n\n[log] <DIR>/purify.js.map  asset \u2502 size: 52.92 kB\n[log] <DIR>/purify.js      chunk \u2502 size: 91.60 kB\n[log] <DIR>/purify.min.js.map  asset \u2502 size: 61.66 kB\n[log] <DIR>/purify.min.js      chunk \u2502 size: 31.13 kB\n[log] <DIR>/purify.es.mjs.map  asset \u2502 size: 52.93 kB\n[log] <DIR>/purify.es.mjs      chunk \u2502 size: 88.68 kB\n[log] <DIR>/purify.cjs.js.map  asset \u2502 size: 52.93 kB\n[log] <DIR>/purify.cjs.js      chunk \u2502 size: 88.69 kB\n[log] <DIR>/purify.es.d.mts  chunk \u2502 size: 16.01 kB\n[log] <DIR>/purify.cjs.d.ts  chunk \u2502 size: 16.01 kB\n[log]\n[success] rolldown v1.3.3 Finished in 1.34 s\n\n> dompurify@3.5.0 build:fix-types\n> node ./scripts/fix-types.js\n\n\n> dompurify@3.5.0 build:cleanup\n> rimraf dist/types\n\n\n> dompurify@3.5.0 test:jsdom\n> cross-env NODE_ENV=test node test/jsdom-node-runner --dot\n\nD:\\depval\\repos\\cure53__DOMPurify\\node_modules\\jquery\\dist\\jquery.js:30\n\tthrow new Error( \"jQuery requires a window with a document\" );\n\t^\n\nError: jQuery requires a window with a document\n    at D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\jquery\\dist\\jquery.js:30:8\n    at D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\jquery\\dist\\jquery.js:19:20\n    at Object.<anonymous> (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\jquery\\dist\\jquery.js:25:4)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n\nNode.js v22.14.0\n",
+     "secs": 9.91548752784729
+    },
+    "2": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "ck (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:113:7)\n    at errback (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:41:18)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:188:17)\n    at onFirstPause (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:216:13)\n    at Generator.next (<anonymous>)\n    at cachedFunction (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:112:22)\n    at cachedFunction.next (<anonymous>)\n    at loadPresetDescriptor (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2194:43)\n    at loadPresetDescriptor.next (<anonymous>)\n    at recursePresetDescriptors (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:1973:31)\n    at recursePresetDescriptors.next (<anonymous>)\n    at file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2053:21\n    at Generator.next (<anonymous>)\n    at loadFullConfig (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2009:5)\n    at loadFullConfig.next (<anonymous>)\n    at transform (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2858:25)\n    at transform.next (<anonymous>)\n    at step (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:269:25)\n    at evaluateAsync (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:291:5)\n    at D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:93:9\n    at new Promise (<anonymous>)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:92:14)\n    at stopHiding - secret - don't use this - v1 (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:37:12)\n    at Object.transformAsync (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2882:53)\n    at preflightCheck (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-47UZeDHQ.js:89:41)\n    at Object.transformCode (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-47UZeDHQ.js:142:11)\n  at aggregateBindingErrorsIntoJsError (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18)\n  at unwrapBindingResult (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128)\n  at #build (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/rolldown-Ccx9Bd9G.mjs:147:34)\n  at async bundleInner (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-ZoXxrcl9.mjs:172:49)\n  at async bundleWithConfig (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-ZoXxrcl9.mjs:87:7)\n  at async main (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:959:3)\n",
+     "secs": 7.063797235488892
+    },
+    "3": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "\n> dompurify@3.5.0 lint\n> xo src/*.ts\n\n\n> dompurify@3.5.0 prebuild\n> rimraf dist\n\n\n> dompurify@3.5.0 build\n> npm run build:types && npm run build:rolldown && npm run build:fix-types && npm run build:cleanup\n\n\n> dompurify@3.5.0 build:types\n> tsc -p config/tsconfig.json --outDir dist/types --declaration --emitDeclarationOnly\n\n\n> dompurify@3.5.0 build:rolldown\n> rolldown -c config/rolldown.config.js\n\n[log] <DIR>/purify.js.map  asset \u2502 size: 52.92 kB\n[log] <DIR>/purify.js      chunk \u2502 size: 91.60 kB\n[log] <DIR>/purify.min.js.map  asset \u2502 size: 61.66 kB\n[log] <DIR>/purify.min.js      chunk \u2502 size: 31.13 kB\n[log] <DIR>/purify.es.mjs.map  asset \u2502 size: 52.93 kB\n[log] <DIR>/purify.es.mjs      chunk \u2502 size: 88.68 kB\n[log] <DIR>/purify.cjs.js.map  asset \u2502 size: 52.93 kB\n[log] <DIR>/purify.cjs.js      chunk \u2502 size: 88.69 kB\n[log] <DIR>/purify.es.d.mts  chunk \u2502 size: 16.01 kB\n[log] <DIR>/purify.cjs.d.ts  chunk \u2502 size: 16.01 kB\n[log]\n[success] rolldown v1.3.3 Finished in 1.38 s\n\n> dompurify@3.5.0 build:fix-types\n> node ./scripts/fix-types.js\n\n\n> dompurify@3.5.0 build:cleanup\n> rimraf dist/types\n\n\n> dompurify@3.5.0 test:jsdom\n> cross-env NODE_ENV=test node test/jsdom-node-runner --dot\n\nD:\\depval\\repos\\cure53__DOMPurify\\node_modules\\undici\\lib\\interceptor\\decompress.js:78\n  zstd: createZstdDecompress.bind(null, { params: { [constants.ZSTD_d_windowLogMax]: 23 } })\n                             ^\n\nTypeError: Cannot read properties of undefined (reading 'bind')\n    at Object.<anonymous> (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\undici\\lib\\interceptor\\decompress.js:78:30)\n    at Module._compile (node:internal/modules/cjs/loader:1554:14)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Module.require (node:internal/modules/cjs/loader:1311:12)\n    at require (node:internal/modules/helpers:136:16)\n    at Object.<anonymous> (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\undici\\index.js:56:15)\n\nNode.js v22.14.0\n",
+     "secs": 9.102806568145752
+    },
+    "0,1,2,3": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "ck (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:113:7)\n    at errback (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:41:18)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:188:17)\n    at onFirstPause (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:216:13)\n    at Generator.next (<anonymous>)\n    at cachedFunction (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:112:22)\n    at cachedFunction.next (<anonymous>)\n    at loadPresetDescriptor (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2194:43)\n    at loadPresetDescriptor.next (<anonymous>)\n    at recursePresetDescriptors (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:1973:31)\n    at recursePresetDescriptors.next (<anonymous>)\n    at file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2053:21\n    at Generator.next (<anonymous>)\n    at loadFullConfig (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2009:5)\n    at loadFullConfig.next (<anonymous>)\n    at transform (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2858:25)\n    at transform.next (<anonymous>)\n    at step (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:269:25)\n    at evaluateAsync (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:291:5)\n    at D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:93:9\n    at new Promise (<anonymous>)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:92:14)\n    at stopHiding - secret - don't use this - v1 (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:37:12)\n    at Object.transformAsync (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2882:53)\n    at preflightCheck (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-47UZeDHQ.js:89:41)\n    at Object.transformCode (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-47UZeDHQ.js:142:11)\n  at aggregateBindingErrorsIntoJsError (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18)\n  at unwrapBindingResult (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128)\n  at #build (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/rolldown-Ccx9Bd9G.mjs:147:34)\n  at async bundleInner (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-ZoXxrcl9.mjs:172:49)\n  at async bundleWithConfig (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-ZoXxrcl9.mjs:87:7)\n  at async main (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:959:3)\n",
+     "secs": 6.713695049285889
+    }
+   },
+   "base": "ae76059e4c91285e297567b898d73a0e246498d8",
+   "before": "2026-11-26T00:00:00Z",
+   "q": [
+    0.5991312542626605,
+    0.5991312542626605,
+    0.5991312542626605,
+    0.5991312542626605
+   ],
+   "updates": [
+    [
+     "rolldown-plugin-dts",
+     "0.29.0",
+     "0.30.2",
+     "major"
+    ],
+    [
+     "jquery",
+     "3.7.1",
+     "4.1.0",
+     "major"
+    ],
+    [
+     "@babel/core",
+     "7.29.13",
+     "8.1.2",
+     "major"
+    ],
+    [
+     "jsdom",
+     "29.1.1",
+     "31.0.1",
+     "major"
+    ]
+   ],
+   "groups": {
+    "single": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ]
+    ],
+    "eco": [
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    "semver": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ]
+    ],
+    "opt": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ]
+    ]
+   }
+  },
+  "2969": {
+   "runs": {
+    "base": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 55.07952857017517
+    },
+    "0": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "s:41:18)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:188:17)\n    at onFirstPause (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:216:13)\n    at Generator.next (<anonymous>)\n    at cachedFunction (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:112:22)\n    at cachedFunction.next (<anonymous>)\n    at loadPresetDescriptor (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2195:43)\n    at loadPresetDescriptor.next (<anonymous>)\n    at recursePresetDescriptors (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:1974:31)\n    at recursePresetDescriptors.next (<anonymous>)\n    at file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2054:21\n    at Generator.next (<anonymous>)\n    at loadFullConfig (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2010:5)\n    at loadFullConfig.next (<anonymous>)\n    at transform (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2859:25)\n    at transform.next (<anonymous>)\n    at rewriteStackTrace (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:46:21)\n    at rewriteStackTrace.next (<anonymous>)\n    at step (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:269:25)\n    at evaluateAsync (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:291:5)\n    at D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:93:9\n    at new Promise (<anonymous>)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:92:14)\n    at stopHiding - secret - don't use this - v1 (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:36:12)\n    at Object.transformAsync (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2883:53)\n    at preflightCheck (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-DUYIPFFB.js:89:41)\n    at Object.transformCode (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-DUYIPFFB.js:142:11)\n  at aggregateBindingErrorsIntoJsError (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18)\n  at unwrapBindingResult (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128)\n  at #build (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26)\n  at async bundleInner (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-CKxU1wPS.mjs:173:49)\n  at async bundleWithConfig (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-CKxU1wPS.mjs:86:7)\n  at async main (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:939:3)\n",
+     "secs": 6.699750185012817
+    },
+    "1": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 53.0521080493927
+    },
+    "0,1": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "s:41:18)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:188:17)\n    at onFirstPause (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:216:13)\n    at Generator.next (<anonymous>)\n    at cachedFunction (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:112:22)\n    at cachedFunction.next (<anonymous>)\n    at loadPresetDescriptor (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2195:43)\n    at loadPresetDescriptor.next (<anonymous>)\n    at recursePresetDescriptors (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:1974:31)\n    at recursePresetDescriptors.next (<anonymous>)\n    at file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2054:21\n    at Generator.next (<anonymous>)\n    at loadFullConfig (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2010:5)\n    at loadFullConfig.next (<anonymous>)\n    at transform (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2859:25)\n    at transform.next (<anonymous>)\n    at rewriteStackTrace (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:46:21)\n    at rewriteStackTrace.next (<anonymous>)\n    at step (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:269:25)\n    at evaluateAsync (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:291:5)\n    at D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:93:9\n    at new Promise (<anonymous>)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:92:14)\n    at stopHiding - secret - don't use this - v1 (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:36:12)\n    at Object.transformAsync (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/index-shared.js:2883:53)\n    at preflightCheck (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-DUYIPFFB.js:89:41)\n    at Object.transformCode (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-DUYIPFFB.js:142:11)\n  at aggregateBindingErrorsIntoJsError (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18)\n  at unwrapBindingResult (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128)\n  at #build (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26)\n  at async bundleInner (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-CKxU1wPS.mjs:173:49)\n  at async bundleWithConfig (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-CKxU1wPS.mjs:86:7)\n  at async main (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:939:3)\n",
+     "secs": 6.85340142250061
+    }
+   },
+   "base": "dcc3c0d57f224e4c0cca8ded3ab14c9b87eb61b0",
+   "before": "2026-12-03T00:00:00Z",
+   "q": [
+    0.5991312542626605,
+    0.13794087782175424
+   ],
+   "updates": [
+    [
+     "@babel/core",
+     "7.29.13",
+     "8.1.3",
+     "major"
+    ],
+    [
+     "cross-spawn",
+     "7.0.6",
+     "7.1.2",
+     "minor"
+    ]
+   ],
+   "groups": {
+    "single": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "eco": [
+     [
+      0,
+      1
+     ]
+    ],
+    "semver": [
+     [
+      1
+     ],
+     [
+      0
+     ]
+    ],
+    "opt": [
+     [
+      1
+     ],
+     [
+      0
+     ]
+    ]
+   }
+  },
+  "2970": {
+   "runs": {
+    "base": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 54.79437875747681
+    },
+    "0": {
+     "status": "fail",
+     "stage": "install",
+     "log": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: dompurify@3.5.1\nnpm error Found: @babel/core@7.29.19\nnpm error node_modules/@babel/core\nnpm error   dev @babel/core@\"^7.29.7\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer @babel/core@\"^8.0.0\" from @babel/preset-env@8.1.4\nnpm error node_modules/@babel/preset-env\nnpm error   dev @babel/preset-env@\"8.1.4\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry\nnpm error this command with --force or --legacy-peer-deps\nnpm error to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error D:\\depval\\npm-cache\\_logs\\2026-12-13T01_11_35_544Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: D:\\depval\\npm-cache\\_logs\\2026-12-13T01_11_35_544Z-debug-0.log\n",
+     "secs": 1.2980453968048096
+    },
+    "1": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "rback (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:41:18)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:188:17)\n    at onFirstPause (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:216:13)\n    at Generator.next (<anonymous>)\n    at cachedFunction (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:113:24)\n    at cachedFunction.next (<anonymous>)\n    at loadPresetDescriptor (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:2120:43)\n    at loadPresetDescriptor.next (<anonymous>)\n    at recursePresetDescriptors (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:1898:33)\n    at recursePresetDescriptors.next (<anonymous>)\n    at loadFullConfigImpl (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:1934:6)\n    at loadFullConfigImpl.next (<anonymous>)\n    at transform (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:2784:25)\n    at transform.next (<anonymous>)\n    at rewriteStackTrace (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:53:21)\n    at rewriteStackTrace.next (<anonymous>)\n    at step (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:269:25)\n    at evaluateAsync (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:291:5)\n    at D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:93:9\n    at new Promise (<anonymous>)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:92:14)\n    at stopHiding - secret - don't use this - v1 [as async] (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:43:12)\n    at Object.transformAsync (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:2808:26)\n    at preflightCheck (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-DUYIPFFB.js:89:41)\n    at Object.transformCode (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-DUYIPFFB.js:142:11)\n  at aggregateBindingErrorsIntoJsError (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-DOmpHbYe.mjs:110:18)\n  at unwrapBindingResult (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-DOmpHbYe.mjs:78:128)\n  at #build (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/rolldown-JuyotaBO.mjs:121:26)\n  at async bundleInner (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-mP2HjYW3.mjs:174:49)\n  at async bundleWithConfig (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-mP2HjYW3.mjs:87:7)\n  at async main (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:937:3)\n",
+     "secs": 6.827714204788208
+    },
+    "0,1": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "(<anonymous>)\n    at file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:2005:21\n    at Generator.next (<anonymous>)\n    at Function.<anonymous> (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:4:3)\n    at Generator.next (<anonymous>)\n    at step (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:269:25)\n    at evaluateAsync (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:291:5)\n    at Function.errback (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:113:7)\n    at errback (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:41:18)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:188:17)\n    at onFirstPause (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:216:13)\n    at Generator.next (<anonymous>)\n    at cachedFunction (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:113:24)\n    at cachedFunction.next (<anonymous>)\n    at loadPresetDescriptor (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:2120:43)\n    at loadPresetDescriptor.next (<anonymous>)\n    at recursePresetDescriptors (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:1898:33)\n    at recursePresetDescriptors.next (<anonymous>)\n    at loadFullConfigImpl (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:1934:6)\n    at loadFullConfigImpl.next (<anonymous>)\n    at transform (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:2784:25)\n    at transform.next (<anonymous>)\n    at rewriteStackTrace (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:53:21)\n    at rewriteStackTrace.next (<anonymous>)\n    at step (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:269:25)\n    at D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:273:13\n    at async.call.result.err.err (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:223:11)\n    at D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:37:40\n  at aggregateBindingErrorsIntoJsError (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-DOmpHbYe.mjs:110:18)\n  at unwrapBindingResult (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-DOmpHbYe.mjs:78:128)\n  at #build (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/rolldown-JuyotaBO.mjs:121:26)\n  at async bundleInner (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-mP2HjYW3.mjs:174:49)\n  at async bundleWithConfig (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-mP2HjYW3.mjs:87:7)\n  at async main (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:937:3)\n",
+     "secs": 7.188552379608154
+    }
+   },
+   "base": "67741b74c1b07debaf18673153cf76f4177ef239",
+   "before": "2026-12-10T00:00:00Z",
+   "q": [
+    0.5991312542626605,
+    0.5991312542626605
+   ],
+   "updates": [
+    [
+     "@babel/preset-env",
+     "7.29.14",
+     "8.1.4",
+     "major"
+    ],
+    [
+     "@babel/core",
+     "7.29.16",
+     "8.1.4",
+     "major"
+    ]
+   ],
+   "groups": {
+    "single": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "eco": [
+     [
+      0,
+      1
+     ]
+    ],
+    "semver": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "opt": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ]
+   }
+  },
+  "2971": {
+   "runs": {
+    "base": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 54.964064598083496
+    },
+    "0": {
+     "status": "fail",
+     "stage": "install",
+     "log": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: dompurify@3.5.1\nnpm error Found: @babel/core@7.29.19\nnpm error node_modules/@babel/core\nnpm error   dev @babel/core@\"^7.29.7\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer @babel/core@\"^8.0.0\" from @babel/preset-typescript@8.1.5\nnpm error node_modules/@babel/preset-typescript\nnpm error   dev @babel/preset-typescript@\"8.1.5\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry\nnpm error this command with --force or --legacy-peer-deps\nnpm error to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error D:\\depval\\npm-cache\\_logs\\2026-12-13T01_13_09_330Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: D:\\depval\\npm-cache\\_logs\\2026-12-13T01_13_09_330Z-debug-0.log\n",
+     "secs": 1.2750115394592285
+    },
+    "1": {
+     "status": "fail",
+     "stage": "test",
+     "rc": 1,
+     "log": "rback (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:41:18)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:188:17)\n    at onFirstPause (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:216:13)\n    at Generator.next (<anonymous>)\n    at cachedFunction (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/caching-shared.js:113:24)\n    at cachedFunction.next (<anonymous>)\n    at loadPresetDescriptor (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:2120:43)\n    at loadPresetDescriptor.next (<anonymous>)\n    at recursePresetDescriptors (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:1898:33)\n    at recursePresetDescriptors.next (<anonymous>)\n    at loadFullConfigImpl (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:1934:6)\n    at loadFullConfigImpl.next (<anonymous>)\n    at transform (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:2784:25)\n    at transform.next (<anonymous>)\n    at rewriteStackTrace (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:53:21)\n    at rewriteStackTrace.next (<anonymous>)\n    at step (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:269:25)\n    at evaluateAsync (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:291:5)\n    at D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:93:9\n    at new Promise (<anonymous>)\n    at async (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\gensync\\index.js:92:14)\n    at stopHiding - secret - don't use this - v1 [as async] (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/errors/rewrite-stack-trace.js:43:12)\n    at Object.transformAsync (file:///D:/depval/repos/cure53__DOMPurify/node_modules/@babel/core/lib/config-api-shared.js:2808:26)\n    at preflightCheck (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-DUYIPFFB.js:89:41)\n    at Object.transformCode (D:\\depval\\repos\\cure53__DOMPurify\\node_modules\\@rollup\\plugin-babel\\dist\\cjs\\transformCode-DUYIPFFB.js:142:11)\n  at aggregateBindingErrorsIntoJsError (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-DOmpHbYe.mjs:110:18)\n  at unwrapBindingResult (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/error-DOmpHbYe.mjs:78:128)\n  at #build (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/rolldown-JuyotaBO.mjs:121:26)\n  at async bundleInner (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-mP2HjYW3.mjs:174:49)\n  at async bundleWithConfig (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/shared/bundle-mP2HjYW3.mjs:87:7)\n  at async main (/D:/depval/repos/cure53__DOMPurify/node_modules/rolldown/dist/cli.mjs:937:3)\n",
+     "secs": 7.407374620437622
+    },
+    "2": {
+     "status": "fail",
+     "stage": "install",
+     "log": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: dompurify@3.5.1\nnpm error Found: @babel/core@7.29.19\nnpm error node_modules/@babel/core\nnpm error   dev @babel/core@\"^7.29.7\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer @babel/core@\"^8.0.0\" from @babel/preset-env@8.1.5\nnpm error node_modules/@babel/preset-env\nnpm error   dev @babel/preset-env@\"8.1.5\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry\nnpm error this command with --force or --legacy-peer-deps\nnpm error to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error D:\\depval\\npm-cache\\_logs\\2026-12-13T01_13_25_360Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: D:\\depval\\npm-cache\\_logs\\2026-12-13T01_13_25_360Z-debug-0.log\n",
+     "secs": 1.1441559791564941
+    },
+    "0,1,2": {
+     "status": "pass",
+     "stage": "test",
+     "rc": 0,
+     "log": "",
+     "secs": 52.45737981796265
+    }
+   },
+   "base": "c88b45ee28df64abdf8754ccf22ea9ea7939a1e6",
+   "before": "2026-12-17T00:00:00Z",
+   "q": [
+    0.5991312542626605,
+    0.5991312542626605,
+    0.5991312542626605
+   ],
+   "updates": [
+    [
+     "@babel/preset-typescript",
+     "7.29.17",
+     "8.1.5",
+     "major"
+    ],
+    [
+     "@babel/core",
+     "7.29.17",
+     "8.1.5",
+     "major"
+    ],
+    [
+     "@babel/preset-env",
+     "7.29.17",
+     "8.1.5",
+     "major"
+    ]
+   ],
+   "groups": {
+    "single": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "eco": [
+     [
+      0,
+      1,
+      2
+     ]
+    ],
+    "semver": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    "opt": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ]
+   }
+  }
+ }
+}
